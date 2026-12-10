@@ -1,7 +1,7 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { dateLabel, SCHOOL } from '../../lib';
+import { dateLabel, SCHOOL, excerpt } from '../../lib';
 // お話のページ。上の「日付・心のヨガクラス」を押すと、その日のまとめページへ
 export async function getStaticPaths() {
   const talks = await getCollection('talks');
@@ -16,7 +16,7 @@ const i = sibs.findIndex((x) => x.id === t.id);
 const prev = i > 0 ? sibs[i - 1] : undefined;
 const next = i >= 0 && i < sibs.length - 1 ? sibs[i + 1] : undefined;
 ---
-<Base title={d.title}>
+<Base title={d.title} description={d.hitokoto[0] || excerpt(t.body) || undefined}>
   <main class="narrow" style="padding-top:56px;padding-bottom:88px">
     {cls ? (
       <p class="label"><a href={`/class/${cls.id}/`} style="color:inherit">{dateLabel(cls.data.date)} ・ {cls.data.kind}「{cls.data.title}」（{d.part}／{sibs.length}）</a></p>
