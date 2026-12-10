@@ -1,0 +1,35 @@
+---
+// パンくず（いまどこにいるか）：心のヨガ › 〇月〇日のお話 › このお話
+// items の最後が今のページ（リンクなし）
+interface Item { label: string; href?: string; }
+interface Props { items: Item[]; }
+const { items } = Astro.props;
+const all: Item[] = [{ label: '心のヨガ', href: '/' }, ...items];
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: all.map((it, i) => ({
+    '@type': 'ListItem', position: i + 1, name: it.label,
+    ...(it.href ? { item: new URL(it.href, Astro.site).href } : {}),
+  })),
+};
+---
+<nav class="crumbs" aria-label="いまいる場所">
+  <ol>
+    {all.map((it, i) => (
+      <li>
+        {it.href && i < all.length - 1 ? <a href={it.href}>{it.label}</a> : <span aria-current="page">{it.label}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />
+<style>
+  .crumbs{margin:0 0 28px}
+  .crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:baseline;row-gap:4px;font-size:13px;line-height:1.7;color:var(--mute)}
+  .crumbs li{display:inline-flex;align-items:baseline;min-width:0}
+  .crumbs li + li::before{content:'›';margin:0 10px;font-size:15px;color:#C9BCAA}
+  .crumbs a{color:var(--mute);text-decoration:none;border-bottom:1px solid transparent}
+  .crumbs a:hover{color:var(--accent);border-bottom-color:currentColor}
+  .crumbs [aria-current]{color:var(--ink)}
+</style>

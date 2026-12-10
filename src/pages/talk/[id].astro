@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
 import { dateLabel, SCHOOL, excerpt } from '../../lib';
 // お話のページ。上の「日付・心のヨガクラス」を押すと、その日のまとめページへ
 export async function getStaticPaths() {
@@ -17,7 +18,8 @@ const prev = i > 0 ? sibs[i - 1] : undefined;
 const next = i >= 0 && i < sibs.length - 1 ? sibs[i + 1] : undefined;
 ---
 <Base title={d.title} description={d.hitokoto[0] || excerpt(t.body) || undefined}>
-  <main class="narrow" style="padding-top:56px;padding-bottom:88px">
+  <main class="narrow" style="padding-top:28px;padding-bottom:88px">
+    <Crumbs items={cls ? [{ label: `${dateLabel(cls.data.date)}のお話一覧`, href: `/class/${cls.id}/` }, { label: d.title }] : [{ label: d.title }]} />
     {cls ? (
       <p class="label"><a href={`/class/${cls.id}/`} style="color:inherit">{dateLabel(cls.data.date)} ・ {cls.data.kind}「{cls.data.title}」（{d.part}／{sibs.length}）</a></p>
     ) : (
