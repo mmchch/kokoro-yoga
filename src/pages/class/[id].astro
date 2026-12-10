@@ -9,8 +9,10 @@ export async function getStaticPaths() {
 }
 const { c } = Astro.props;
 const talks = (await getCollection('talks', (t) => t.data.class === c.id)).sort((a, b) => (a.data.part ?? 0) - (b.data.part ?? 0));
+// シェア用の説明文：いつのクラスか＋お話の題
+const desc = `${dateLabel(c.data.date)}の${c.data.kind}のお話、全${talks.length}話。` + talks.map((t) => t.data.title).join('／');
 ---
-<Base title={c.data.title}>
+<Base title={c.data.title} description={desc.length > 120 ? `${desc.slice(0, 120)}…` : desc}>
   <main class="narrow" style="padding-top:56px;padding-bottom:88px">
     <p class="label" style="text-align:center">{dateLabel(c.data.date)}の{c.data.kind}</p>
     <h1 class="hand" style="margin:0 0 12px;font-size:32px;line-height:1.5;text-align:center">{c.data.title}</h1>

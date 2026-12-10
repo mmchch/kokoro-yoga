@@ -14,7 +14,7 @@ const items: Item[] = [
   ...talks.filter((t) => !t.data.class).map((t) => ({ key: dateKey(t.data.date), href: `/talk/${t.id}/`, date: t.data.date ?? '', kind: 'お話', title: t.data.title, lead: t.data.hitokoto[0] })),
 ].sort((a, b) => b.key - a.key);
 ---
-<Base>
+<Base type="website">
   <main>
     <div class="narrow" style="padding-top:56px;padding-bottom:40px;text-align:center">
       <h1 class="hand" style="margin:0 0 24px;font-size:30px;line-height:1.6">心をほぐす・心のヨガ</h1>

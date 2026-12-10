@@ -1,0 +1,51 @@
+---
+// シェアボタン：LINE・X・Facebook・リンクをコピー（スマホでは端末の「シェア」も）
+// 外のスクリプトは読みこまず、リンクと数行のスクリプトだけ
+interface Props { url: string; title: string; }
+const { url, title } = Astro.props;
+const u = encodeURIComponent(url);
+const t = encodeURIComponent(title);
+---
+<aside class="share wrap" aria-label="このページをシェア" data-pagefind-ignore="all" data-url={url} data-title={title}>
+  <p class="share-label">シェアする</p>
+  <div class="share-btns">
+    <button type="button" class="share-btn share-native" hidden>シェア</button>
+    <a class="share-btn" href={`https://social-plugins.line.me/lineit/share?url=${u}`} target="_blank" rel="noopener">LINE</a>
+    <a class="share-btn" href={`https://x.com/intent/post?url=${u}&text=${t}`} target="_blank" rel="noopener">X</a>
+    <a class="share-btn" href={`https://www.facebook.com/sharer/sharer.php?u=${u}`} target="_blank" rel="noopener">Facebook</a>
+    <button type="button" class="share-btn share-copy">リンクをコピー</button>
+  </div>
+</aside>
+<style>
+  .share{padding-top:8px;padding-bottom:8px;text-align:center}
+  .share-label{margin:0 0 12px;font-size:12px;letter-spacing:.2em;color:var(--mute)}
+  .share-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .share-btn{appearance:none;background:none;font:inherit;cursor:pointer;padding:6px 16px;border:1px solid var(--line);border-radius:999px;color:var(--sub);text-decoration:none;font-size:13px;line-height:1.6}
+  .share-btn:hover{border-color:var(--ink);color:var(--ink)}
+  .share-btn[hidden]{display:none}
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('.share').forEach((box) => {
+    const url = box.dataset.url ?? location.href;
+    const title = box.dataset.title ?? document.title;
+    // 端末の共有メニュー（スマホ・タブレットだけ）
+    const native = box.querySelector<HTMLButtonElement>('.share-native');
+    if (native && navigator.share && matchMedia('(pointer: coarse)').matches) {
+      native.hidden = false;
+      native.addEventListener('click', () => { navigator.share({ title, url }).catch(() => {}); });
+    }
+    // リンクをコピー
+    const copy = box.querySelector<HTMLButtonElement>('.share-copy');
+    copy?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = url; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); ta.remove();
+      }
+      copy.textContent = 'コピーしました';
+      setTimeout(() => { copy.textContent = 'リンクをコピー'; }, 2000);
+    });
+  });
+</script>

@@ -18,3 +18,18 @@ export function dateKey(d?: string): number {
 // よそのサイト
 export const MUSEUM = 'https://kurashi-museum.eigokb.workers.dev';
 export const SCHOOL = 'https://shizen-megumi.pages.dev';
+
+// シェア用の説明文（OGP）：本文の出だしを、囲み・タグ・リンクの記号をとった文で n 文字まで
+export function excerpt(md: string | undefined, n = 80): string {
+  const s = (md ?? '')
+    .replace(/^\s*(?:[-*+]|\d+\.)\s+/gm, '')
+    .replace(/<aside[\s\S]*?<\/aside>/g, '')
+    .replace(/<br\s*\/?>/g, '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/^#+\s.*$/gm, '')
+    .replace(/[*_]{1,2}/g, '')
+    .replace(/\s*\n\s*/g, '')
+    .trim();
+  return s.length > n ? `${s.slice(0, n)}…` : s;
+}
