@@ -26,12 +26,46 @@ const next = i >= 0 && i < sibs.length - 1 ? sibs[i + 1] : undefined;
     {d.posted && <p style="margin:-4px 0 12px;font-size:12px;color:var(--mute)">{dateLabel(d.posted)} 掲載</p>}
     <h1 class="hand" style="margin:0 0 32px;font-size:34px;line-height:1.5">{d.title}</h1>
     <div class="prose"><Content /></div>
-    {d.links.length > 0 && <p style="margin-top:40px;font-size:14px">{d.links.map((l, n) => <>{n > 0 && <br />}<a href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{l.label} →</a></>)}</p>}
-    <p style="margin-top:32px;font-size:14px">
-      {prev && <><a href={`/talk/${prev.id}/`}>← {prev.data.part}. {prev.data.title}</a><br /></>}
-      {next && <><a href={`/talk/${next.id}/`}>{next.data.part}. {next.data.title} →</a><br /></>}
-      {cls && <><a href={`/class/${cls.id}/`}>この日のお話の一覧へ →</a><br /></>}
-      <a href={`${SCHOOL}/yoga-class-intro.html`} target="_blank" rel="noopener">心のヨガクラスについて（教室HP）→</a>
+    {d.links.length > 0 && (
+      <section class="ky-rel" aria-label="このお話とつながる話">
+        <p class="ky-h">このお話とつながる話</p>
+        {d.links.map((l) => {
+          const m = l.label.match(/^(.+?)：(.+)$/) ?? l.label.match(/^(.+?)（(.+?)）$/);
+          const [where, name] = m ? (l.label.includes('：') ? [m[1], m[2]] : [m[2], m[1]]) : ['', l.label];
+          const ext = l.href.startsWith('http');
+          const place = ext && l.href.includes('kurashi-museum') && !where.includes('博物館') ? `めぐみ博物館・${where}` : where;
+          return (
+            <a class="ky-card" href={l.href} target={ext ? '_blank' : undefined} rel={ext ? 'noopener' : undefined}>
+              {place && <span class="ky-where">{place}</span>}
+              <span class="hand ky-name">{name}</span>
+            </a>
+          );
+        })}
+      </section>
+    )}
+    {(prev || next) && (
+      <nav class="ky-pn" aria-label="前後のお話">
+        {prev ? <a class="ky-btn" href={`/talk/${prev.id}/`}><span class="ky-where">← 前のお話</span><span class="hand ky-name">{prev.data.part}. {prev.data.title}</span></a> : <span></span>}
+        {next ? <a class="ky-btn ky-next" href={`/talk/${next.id}/`}><span class="ky-where">次のお話 →</span><span class="hand ky-name">{next.data.part}. {next.data.title}</span></a> : <span></span>}
+      </nav>
+    )}
+    <p class="ky-foot">
+      {cls && <><a href={`/class/${cls.id}/`}>{dateLabel(cls.data.date)}のお話の一覧（全{sibs.length}話）</a><span aria-hidden="true">｜</span></>}
+      <a href={`${SCHOOL}/yoga-class-intro.html`} target="_blank" rel="noopener">心のヨガクラスについて（教室HP）</a>
     </p>
   </main>
 </Base>
+<style>
+  .ky-rel{margin-top:56px;padding:24px 20px;background:var(--bg2);border-radius:8px}
+  .ky-h{margin:0 0 14px;font-size:13px;letter-spacing:.15em;color:var(--accent);font-weight:700}
+  .ky-card{display:block;padding:14px 16px;margin-top:10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none}
+  .ky-card:hover,.ky-btn:hover{border-color:var(--accent)}
+  .ky-where{display:block;font-size:12px;color:var(--mute)}
+  .ky-name{display:block;font-size:18px;line-height:1.6}
+  .ky-pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+  .ky-btn{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none}
+  .ky-next{text-align:right}
+  .ky-foot{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;text-align:center;color:var(--mute)}
+  .ky-foot span{margin:0 8px}
+  @media (max-width:560px){.ky-pn{grid-template-columns:1fr}.ky-next{text-align:left}.ky-foot a{display:block;margin:6px 0}.ky-foot span{display:none}}
+</style>
