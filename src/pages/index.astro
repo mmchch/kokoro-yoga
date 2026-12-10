@@ -1,17 +1,18 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { dateKey, dateLabel } from '../lib';
+import { dateKey, dateLabel, firstImage } from '../lib';
 // トップ：クラスの日ごとの塊と、単独のお話を、新しい順に並べる。ファイルを足すだけで増える
 const classes = await getCollection('classes');
 const talks = await getCollection('talks');
-type Item = { key: number; href: string; date: string; kind: string; title: string; lead?: string; count?: number };
+type Item = { key: number; href: string; date: string; kind: string; title: string; lead?: string; count?: number; thumb?: string };
 const items: Item[] = [
   ...classes.map((c) => {
-    const n = talks.filter((t) => t.data.class === c.id).length;
-    return { key: dateKey(c.data.date), href: `/class/${c.id}/`, date: c.data.date, kind: c.data.kind, title: c.data.title, count: n };
+    const mine = talks.filter((t) => t.data.class === c.id).sort((a, b) => (a.data.part ?? 0) - (b.data.part ?? 0));
+    const thumb = mine.map((t) => firstImage(t.body)).find(Boolean);
+    return { key: dateKey(c.data.date), href: `/class/${c.id}/`, date: c.data.date, kind: c.data.kind, title: c.data.title, count: mine.length, thumb };
   }),
-  ...talks.filter((t) => !t.data.class).map((t) => ({ key: dateKey(t.data.date), href: `/talk/${t.id}/`, date: t.data.date ?? '', kind: 'お話', title: t.data.title, lead: t.data.hitokoto[0] })),
+  ...talks.filter((t) => !t.data.class).map((t) => ({ key: dateKey(t.data.date), href: `/talk/${t.id}/`, date: t.data.date ?? '', kind: 'お話', title: t.data.title, lead: t.data.hitokoto[0], thumb: firstImage(t.body) })),
 ].sort((a, b) => b.key - a.key);
 ---
 <Base type="website">
@@ -24,16 +25,22 @@ const items: Item[] = [
     <section style="background:var(--bg2);padding-top:16px;padding-bottom:48px">
       {items.map((it) => (
         <a href={it.href} class="narrow ky-item">
+          {it.thumb && <img class="ky-thumb" src={it.thumb} alt="" loading="lazy" />}
+          <span class="ky-text">
           <span class="label" style="display:block;margin:0 0 4px">{dateLabel(it.date)}・{it.kind}</span>
           <span class="hand" style="display:block;font-size:22px;line-height:1.5;margin:0 0 6px">{it.title}</span>
           {it.count ? <span class="ky-lead">全{it.count}話</span> : it.lead && <span class="ky-lead">{it.lead}</span>}
+          </span>
         </a>
       ))}
     </section>
   </main>
 </Base>
 <style>
-  .ky-item{display:block;padding-top:28px;padding-bottom:28px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+  .ky-item{display:flex;gap:16px;align-items:flex-start;padding-top:28px;padding-bottom:28px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
   .ky-lead{display:block;font-size:15px;line-height:1.8;color:var(--sub)}
   .ky-item:hover .hand{text-decoration:underline}
+  .ky-thumb{width:120px;height:80px;object-fit:cover;border-radius:6px;flex:none}
+  .ky-text{flex:1;min-width:0}
+  @media (max-width:560px){.ky-thumb{width:88px;height:64px}}
 </style>

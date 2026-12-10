@@ -33,3 +33,7 @@ export function excerpt(md: string | undefined, n = 80): string {
     .trim();
   return s.length > n ? `${s.slice(0, n)}…` : s;
 }
+// お話の本文から最初の画像を見つける（一覧のサムネイル用）
+export function firstImage(body?: string): string | undefined {
+  return body?.match(/<img[^>]*src="([^"]+)"/)?.[1] ?? body?.match(/!\[[^\]]*\]\(([^)\s]+)/)?.[1];
+}

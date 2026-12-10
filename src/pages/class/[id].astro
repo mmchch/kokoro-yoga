@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { dateLabel, SCHOOL } from '../../lib';
+import { dateLabel, SCHOOL, firstImage } from '../../lib';
 // クラスの日のまとめページ：その日のお話を1話から順に並べる
 export async function getStaticPaths() {
   const classes = await getCollection('classes');
@@ -20,9 +20,12 @@ const desc = `${dateLabel(c.data.date)}の${c.data.kind}のお話、全${talks.l
     <ol class="ky-list">
       {talks.map((t) => (
         <li>
-          <a href={`/talk/${t.id}/`}>
-            <span class="num">{t.data.part}</span><span class="hand" style="font-size:21px">{t.data.title}</span>
-            {t.data.hitokoto[0] && <span class="ky-lead">{t.data.hitokoto[0]}</span>}
+          <a href={`/talk/${t.id}/`} class="ky-row">
+            <span class="ky-text">
+              <span class="num">{t.data.part}</span><span class="hand" style="font-size:21px">{t.data.title}</span>
+              {t.data.hitokoto[0] && <span class="ky-lead">{t.data.hitokoto[0]}</span>}
+            </span>
+            {firstImage(t.body) && <img class="ky-thumb" src={firstImage(t.body)} alt="" loading="lazy" />}
           </a>
         </li>
       ))}
@@ -36,4 +39,8 @@ const desc = `${dateLabel(c.data.date)}の${c.data.kind}のお話、全${talks.l
   .ky-list a{display:block;padding:22px 0;color:var(--ink);text-decoration:none}
   .ky-list a:hover .hand{text-decoration:underline}
   .ky-lead{display:block;margin:6px 0 0 36px;font-size:15px;line-height:1.8;color:var(--sub)}
+  .ky-row{display:flex !important;gap:16px;align-items:center}
+  .ky-text{flex:1;min-width:0}
+  .ky-thumb{width:120px;height:80px;object-fit:cover;border-radius:6px;flex:none}
+  @media (max-width:560px){.ky-thumb{width:88px;height:64px}}
 </style>
