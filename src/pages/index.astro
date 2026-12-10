@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { dateKey, dateLabel } from '../lib';
+// トップ：クラスの日ごとの塊と、単独のお話を、新しい順に並べる。ファイルを足すだけで増える
+const classes = await getCollection('classes');
+const talks = await getCollection('talks');
+type Item = { key: number; href: string; date: string; kind: string; title: string; lead?: string; count?: number };
+const items: Item[] = [
+  ...classes.map((c) => {
+    const n = talks.filter((t) => t.data.class === c.id).length;
+    return { key: dateKey(c.data.date), href: `/class/${c.id}/`, date: c.data.date, kind: c.data.kind, title: c.data.title, count: n };
+  }),
+  ...talks.filter((t) => !t.data.class).map((t) => ({ key: dateKey(t.data.date), href: `/talk/${t.id}/`, date: t.data.date ?? '', kind: 'お話', title: t.data.title, lead: t.data.hitokoto[0] })),
+].sort((a, b) => b.key - a.key);
+---
+<Base>
+  <main>
+    <div class="narrow" style="padding-top:56px;padding-bottom:40px;text-align:center">
+      <h1 class="hand" style="margin:0 0 24px;font-size:30px;line-height:1.6">心をほぐす・心のヨガ</h1>
+      <p style="margin:0;color:var(--sub)">読むヨガ。内側からほぐれる視点やことばを、ゆっくりどうぞ。</p>
+    </div>
+    <section style="background:var(--bg2);padding-top:16px;padding-bottom:48px">
+      {items.map((it) => (
+        <a href={it.href} class="narrow ky-item">
+          <span class="label" style="display:block;margin:0 0 4px">{dateLabel(it.date)}・{it.kind}</span>
+          <span class="hand" style="display:block;font-size:22px;line-height:1.5;margin:0 0 6px">{it.title}</span>
+          {it.count ? <span class="ky-lead">全{it.count}話</span> : it.lead && <span class="ky-lead">{it.lead}</span>}
+        </a>
+      ))}
+    </section>
+  </main>
+</Base>
+<style>
+  .ky-item{display:block;padding-top:28px;padding-bottom:28px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+  .ky-lead{display:block;font-size:15px;line-height:1.8;color:var(--sub)}
+  .ky-item:hover .hand{text-decoration:underline}
+</style>

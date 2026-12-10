@@ -1,0 +1,10 @@
+{
+  // Cloudflare で公開するための設定（博物館・教室のサイトと同じ Workers 方式）
+  // npm run build で dist にできたページを、そのまま公開する
+  "name": "kokoro-yoga",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist"
+  }
+}
