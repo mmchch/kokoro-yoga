@@ -1,0 +1,22 @@
+---
+// タペストリーの絵：縦糸（生成り）に、届いた声を1本ずつ色の横糸として織りこむ。上の余白はこれから織られるところ
+import type { Voice } from '../lib';
+interface Props { voices: Voice[] }
+const { voices } = Astro.props;
+const W = 640, warps = 32, gap = W / warps, rowH = 14, open = 56;
+const rows = [...voices].reverse(); // 古い糸が下、新しい糸が上に重なっていく
+const H = open + rows.length * rowH + 8;
+const top = (r: number) => H - 8 - (r + 1) * rowH;
+---
+<svg class="loom" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${voices.length}本の糸で織られたタペストリー`}>
+  {Array.from({ length: warps }, (_, c) => <line x1={c * gap + gap / 2} y1="0" x2={c * gap + gap / 2} y2={H} stroke="#CDBFAD" stroke-width="3" />)}
+  {rows.map((v, r) => (
+    <g>
+      <rect x="0" y={top(r) + 1} width={W} height={rowH - 2} rx="5" fill={v.color} />
+      {Array.from({ length: warps }, (_, c) => (c + r) % 2 === 0 && <rect x={c * gap + gap / 2 - 1.5} y={top(r)} width="3" height={rowH} fill="#D9CDBE" />)}
+    </g>
+  ))}
+</svg>
+<style>
+  .loom{display:block;width:100%;height:auto;margin:0 auto}
+</style>

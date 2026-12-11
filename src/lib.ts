@@ -37,3 +37,21 @@ export function excerpt(md: string | undefined, n = 80): string {
 export function firstImage(body?: string): string | undefined {
   return body?.match(/<img[^>]*src="([^"]+)"/)?.[1] ?? body?.match(/!\[[^\]]*\]\(([^)\s]+)/)?.[1];
 }
+
+// みんなの糸（読者の声）。設定は src/data/tapestry.json、声は src/data/voices.json（GitHub Actions が自動で更新）
+import tapestry from './data/tapestry.json';
+import voicesData from './data/voices.json';
+export type Voice = { id: string; date: string; talk: string; name: string; text: string; color: string };
+export const voices: Voice[] = voicesData as Voice[];
+// フォームのURLが入るまでは、ボタンもページも出さない
+export const TAPESTRY_ON = Boolean(tapestry.formUrl);
+// フォームへのリンク。お話から来たときは「どのお話から」を最初から入れておく
+export function formLink(talk?: { id: string; title: string }): string {
+  if (!tapestry.formUrl) return '';
+  const u = new URL(tapestry.formUrl);
+  if (talk && tapestry.talkEntry) {
+    u.searchParams.set('usp', 'pp_url');
+    u.searchParams.set(tapestry.talkEntry, `${talk.title}（${talk.id}）`);
+  }
+  return u.href;
+}

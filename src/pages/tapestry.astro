@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Crumbs from '../components/Crumbs.astro';
+import Voice from '../components/Voice.astro';
+import Loom from '../components/Loom.astro';
+import { voices, TAPESTRY_ON, formLink } from '../lib';
+// みんなで織るタペストリー：読んだ人の声（掲載に✓が付いたもの）を、色とりどりの糸として織っていくページ
+const talks = await getCollection('talks');
+const title = (id: string) => talks.find((t) => t.id === id)?.data.title;
+---
+<Base title="みんなで織るタペストリー" description="お話を読んで思い出したこと、気づいたこと、小さな変化。読んだ人の言葉を一本の糸として、みんなでタペストリーを織っています。">
+  <main class="narrow" style="padding-top:28px;padding-bottom:88px">
+    <Crumbs items={[{ label: 'みんなで織るタペストリー' }]} />
+    <p class="label">みんなの糸</p>
+    <h1 class="hand" style="margin:0 0 28px;font-size:28px;line-height:1.6">みんなで織るタペストリー</h1>
+    <div class="prose">
+      <p>ヨーガスートラの「スートラ」は、「糸」という意味です。</p>
+      <p>お話を読んで思い出したこと、気づいたこと、<br />暮らしの中で起きた小さな変化。<br />あなたの言葉を一本の糸として、ここに織りこんでください。</p>
+      <p class="kata">いろんな色の糸で、どんな模様ができるのか。</p>
+      <p>一緒に楽しめたら嬉しいです。</p>
+    </div>
+    <div class="tp-loom">
+      <Loom voices={voices} />
+      <p class="tp-count">{voices.length > 0 ? `いま、${voices.length}本の糸が織りこまれています` : '最初の糸を待っています'}</p>
+    </div>
+    {TAPESTRY_ON && <p style="text-align:center;margin:28px 0 8px"><a class="btn" href={formLink()} target="_blank" rel="noopener">あなたの糸を織りこむ</a></p>}
+    <p class="tp-note">お話のページの下からも織りこめます。<br />届いた糸は、めぐみが読んでから載せています。</p>
+    {voices.length > 0 && (
+      <section style="margin-top:48px" aria-label="織りこまれた糸">
+        {voices.map((v) => <Voice v={v} from={v.talk && title(v.talk) ? { id: v.talk, title: title(v.talk)! } : undefined} />)}
+      </section>
+    )}
+  </main>
+</Base>
+<style>
+  .tp-loom{margin:36px 0 0;padding:20px 20px 14px;background:var(--bg2);border-radius:8px}
+  .tp-count{margin:12px 0 0;font-size:13px;text-align:center;color:var(--sub)}
+  .tp-note{margin:0;font-size:13px;line-height:1.9;text-align:center;color:var(--mute)}
+</style>

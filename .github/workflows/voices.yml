@@ -1,0 +1,28 @@
+# みんなの糸（読者の声）を数時間ごとにスプレッドシートから取りこむ。
+# 声が増えた・変わったときだけ main に保存 → Cloudflare が自動でサイトを作り直す
+# 今すぐ取りこみたいときは、GitHub の Actions →「みんなの糸を取りこむ」→ Run workflow
+name: みんなの糸を取りこむ
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: voices
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/fetch-voices.mjs
+      - name: 変わったときだけ保存
+        run: |
+          if git diff --quiet src/data/voices.json; then echo 'かわりなし'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/data/voices.json
+          git commit -m 'みんなの糸を更新'
+          git push
