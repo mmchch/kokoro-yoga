@@ -1,0 +1,54 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { dateKey, dateLabel, excerpt, MUSEUM } from '../../lib';
+export async function getStaticPaths() {
+  const all = (await getCollection('jikkyo')).sort((a, b) => dateKey(a.data.date) - dateKey(b.data.date));
+  return all.map((entry, i) => ({ params: { id: entry.id }, props: { entry, prev: all[i - 1], next: all[i + 1] } }));
+}
+const { entry, prev, next } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={d.title} description={d.hitokoto[0] ?? excerpt(entry.body)}>
+  <main class="narrow" style="padding-top:28px;padding-bottom:88px">
+    <Crumbs items={[{ label: '実況・心のヨガ', href: '/jikkyo/' }, { label: d.title }]} />
+    <p class="label">{dateLabel(d.date)}・実況・心のヨガ</p>
+    {d.posted && <p style="margin:-4px 0 12px;font-size:12px;color:var(--mute)">{dateLabel(d.posted)} 掲載</p>}
+    <h1 class="hand" style="margin:0 0 32px;font-size:30px;line-height:1.6">{d.title}</h1>
+    <article class="prose jk">
+      <Content />
+    </article>
+    {d.hitokoto.length > 0 && (
+      <div class="jk-hito">
+        <p class="jk-k">ひとこと</p>
+        {d.hitokoto.map((l) => <p class="hand">{l}</p>)}
+      </div>
+    )}
+    {d.museum.length > 0 && (
+      <div class="jk-museum">
+        <p class="jk-k">めぐみ博物館で見る</p>
+        {d.museum.map((m) => <p><a href={`${MUSEUM}${m.href}`} target="_blank" rel="noopener">{m.label} →</a></p>)}
+      </div>
+    )}
+    <nav class="jk-nav" aria-label="ページ移動">
+      <span>{prev && <a href={`/jikkyo/${prev.id}/`}>← {prev.data.title}</a>}</span>
+      <span>{next && <a href={`/jikkyo/${next.id}/`}>{next.data.title} →</a>}</span>
+    </nav>
+    <p style="margin-top:32px;text-align:center;font-size:15px"><a href="/jikkyo/">実況・心のヨガの一覧へ →</a></p>
+  </main>
+</Base>
+<style>
+  .jk :global(h2){font-size:20px;margin:40px 0 12px}
+  .jk :global(p.jk-t){display:flex;gap:16px;margin:0 0 10px}
+  .jk :global(p.jk-t span:first-child){flex:none;width:9em;color:var(--accent);font-size:14px;padding-top:2px}
+  .jk :global(.jk-list){margin:0 0 18px;padding-left:1.4em;line-height:1.9}
+  .jk :global(.jk-list li){margin:0 0 6px}
+  @media (max-width:560px){.jk :global(p.jk-t){flex-direction:column;gap:0;margin-bottom:14px}.jk :global(p.jk-t span:first-child){width:auto}}
+  .jk-hito,.jk-museum{margin-top:40px;padding:20px 24px;background:var(--bg2);border-radius:8px}
+  .jk-hito p,.jk-museum p{margin:0 0 6px;line-height:1.9}
+  .jk-hito .hand{font-size:18px}
+  .jk-k{font-size:13px !important;letter-spacing:.15em;color:var(--accent);font-weight:700}
+  .jk-nav{display:flex;justify-content:space-between;gap:16px;margin-top:48px;font-size:14px}
+</style>
