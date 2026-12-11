@@ -37,7 +37,9 @@ const iTime = col((h) => /タイムスタンプ|timestamp/i.test(h));
 const iTalk = col((h) => h.includes('お話'));
 const iName = col((h) => h.includes('名前'));
 const iColor = col((h) => h.includes('色'));
-const iText = col((h) => h.includes('糸') && !h.includes('色'));
+// 「あなたの糸」の列（「どのお話に糸を…」と取りちがえないように、まず「あなたの糸」で探す）
+let iText = col((h) => h.includes('あなたの糸'));
+if (iText < 0) iText = col((h) => h.includes('糸') && !h.includes('色') && !h.includes('お話'));
 if (iText < 0) { console.error('「あなたの糸」の列が見つからない', head); process.exit(1); }
 
 const get = (r, i) => (i >= 0 ? (r[i] ?? '').trim() : '');
