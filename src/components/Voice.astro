@@ -1,0 +1,24 @@
+---
+// みんなの糸：1本の糸（読者の声）。左の色つきの線が糸
+import { dateLabel, type Voice } from '../lib';
+interface Props { v: Voice; from?: { id: string; title: string } }
+const { v, from } = Astro.props;
+const paras = v.text.split(/\n\s*\n/).map((p) => p.split('\n'));
+---
+<article class="yarn" style={`--c:${v.color}`}>
+  <div class="yarn-body">
+    {paras.map((lines) => <p>{lines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>)}
+  </div>
+  <p class="yarn-meta">
+    <span class="yarn-name">{v.name}</span>
+    {v.date && <span>{dateLabel(v.date)}</span>}
+    {from && <a href={`/talk/${from.id}/`}>「{from.title}」から</a>}
+  </p>
+</article>
+<style>
+  .yarn{position:relative;margin:0 0 14px;padding:16px 18px 14px 26px;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+  .yarn::before{content:'';position:absolute;left:10px;top:12px;bottom:12px;width:4px;border-radius:4px;background:repeating-linear-gradient(170deg,var(--c) 0 7px,color-mix(in srgb,var(--c) 70%,#fff) 7px 9px)}
+  .yarn-body p{margin:0 0 10px;font-size:15px;line-height:1.95;word-break:auto-phrase;text-wrap:pretty}
+  .yarn-meta{margin:6px 0 0;font-size:12px;color:var(--mute);display:flex;flex-wrap:wrap;gap:4px 14px}
+  .yarn-name{color:var(--c);font-weight:700}
+</style>

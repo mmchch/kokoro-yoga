@@ -2,7 +2,8 @@
 import { getCollection, getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
-import { dateLabel, SCHOOL, excerpt } from '../../lib';
+import { dateLabel, SCHOOL, excerpt, voices, TAPESTRY_ON, formLink } from '../../lib';
+import Voice from '../../components/Voice.astro';
 // お話のページ。上の「日付・心のヨガクラス」を押すと、その日のまとめページへ
 export async function getStaticPaths() {
   const talks = await getCollection('talks');
@@ -15,6 +16,7 @@ const cls = d.class ? await getEntry('classes', d.class) : undefined;
 const sibs = cls ? (await getCollection('talks', (x) => x.data.class === d.class)).sort((a, b) => (a.data.part ?? 0) - (b.data.part ?? 0)) : [];
 const i = sibs.findIndex((x) => x.id === t.id);
 const prev = i > 0 ? sibs[i - 1] : undefined;
+const mine = voices.filter((v) => v.talk === t.id);
 const next = i >= 0 && i < sibs.length - 1 ? sibs[i + 1] : undefined;
 ---
 <Base title={d.title} description={d.hitokoto[0] || excerpt(t.body) || undefined}>
@@ -28,6 +30,15 @@ const next = i >= 0 && i < sibs.length - 1 ? sibs[i + 1] : undefined;
     {d.posted && <p style="margin:-4px 0 12px;font-size:12px;color:var(--mute)">{dateLabel(d.posted)} 掲載</p>}
     <h1 class="hand" style="margin:0 0 32px;font-size:34px;line-height:1.5">{d.title}</h1>
     <div class="prose"><Content /></div>
+    {TAPESTRY_ON && (
+      <section class="ky-ito" aria-label="このお話から織られた糸">
+        <p class="ky-h">このお話から織られた糸</p>
+        {mine.map((v) => <Voice v={v} />)}
+        <p class="ky-ito-ask">このお話から、思い出したこと、気づいたこと、<br class="pc" />暮らしの中で起きた小さな変化。<br />あなたの言葉を、一本の糸として織りこんでください。</p>
+        <p style="text-align:center;margin:0"><a class="btn" href={formLink({ id: t.id, title: d.title })} target="_blank" rel="noopener">あなたの糸を織りこむ</a></p>
+        <p class="ky-ito-more"><a href="/tapestry/">みんなで織るタペストリーを見る →</a></p>
+      </section>
+    )}
     {d.links.length > 0 && (
       <section class="ky-rel" aria-label="このお話とつながる話">
         <p class="ky-h">このお話とつながる話</p>
@@ -58,6 +69,10 @@ const next = i >= 0 && i < sibs.length - 1 ? sibs[i + 1] : undefined;
   </main>
 </Base>
 <style>
+  .ky-ito{margin-top:56px;padding:24px 20px;background:var(--bg2);border-radius:8px}
+  .ky-ito-ask{margin:18px 0 18px;word-break:auto-phrase;text-wrap:pretty;font-size:14px;line-height:1.95;color:var(--sub);text-align:center}
+  .ky-ito-more{margin:16px 0 0;font-size:13px;text-align:center}
+  @media (max-width:560px){.ky-ito .pc{display:none}}
   .ky-rel{margin-top:56px;padding:24px 20px;background:var(--bg2);border-radius:8px}
   .ky-h{margin:0 0 14px;font-size:13px;letter-spacing:.15em;color:var(--accent);font-weight:700}
   .ky-card{display:block;padding:14px 16px;margin-top:10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none}
