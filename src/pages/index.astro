@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Invite from '../components/Invite.astro';
 import { dateKey, dateLabel, firstImage } from '../lib';
 // トップ：クラスの日ごとの塊と、単独のお話を、新しい順に並べる。ファイルを足すだけで増える
 const classes = await getCollection('classes');
@@ -21,6 +22,7 @@ const items: Item[] = [
       <img src="/lotus.png" alt="蓮の花" width="120" height="120" style="width:120px;height:120px;margin:0 auto 20px" />
       <h1 class="hand" style="margin:0 0 24px;font-size:30px;line-height:1.6">心をほぐす・心のヨガ</h1>
       <p style="margin:0;color:var(--sub)">読むヨガ。内側からほぐれる視点やことばを、ゆっくりどうぞ。</p>
+      <Invite />
       <div class="ky-hint">
         <p class="ky-hint-h">読み方のヒント</p>
         <p>心惹かれるタイトルを、ひとつクリックしてみてください。</p>
@@ -45,7 +47,7 @@ const items: Item[] = [
   </main>
 </Base>
 <style>
-  .ky-hint{margin:44px auto 0;max-width:480px;padding-top:32px;border-top:1px solid var(--line);font-size:15px;line-height:2;color:var(--sub)}
+  .ky-hint{margin:36px auto 0;max-width:480px;font-size:15px;line-height:2;color:var(--sub)}
   .ky-hint p{margin:0;word-break:auto-phrase;text-wrap:pretty}
   @media (max-width:560px){.ky-hint{font-size:14px}.ky-kata{font-size:18px}}
   .ky-hint-h{margin:0 0 14px !important;font-size:13px;letter-spacing:.15em;color:var(--accent);font-weight:700}
