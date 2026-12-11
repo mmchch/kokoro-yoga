@@ -1,4 +1,4 @@
-// こころの糸（読者の声）を取りこむ。
+// 心の糸（読者の声）を取りこむ。
 // Googleスプレッドシートの「公開用」タブ（掲載に✓が付いた行だけが並ぶ）をCSVで読み、
 // src/data/voices.json に書く。GitHub Actions が数時間ごとに動かす（手で動かすときは node scripts/fetch-voices.mjs）
 import { readFileSync, writeFileSync } from 'node:fs';
