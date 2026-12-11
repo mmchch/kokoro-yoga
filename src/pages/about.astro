@@ -9,6 +9,7 @@ import Crumbs from '../components/Crumbs.astro';
     <p class="label">このサイトについて</p>
     <h1 class="hand" style="margin:0 0 40px;font-size:28px;line-height:1.6">🌸「心をほぐす・心のヨガ」<br />講義集を無料公開しています。</h1>
     <div class="prose">
+      <p class="kaku">ヨガは、自分にとっての「よい加減」を見つける練習です。<br />そして、自分に無理がない、自然な自分に戻る過程。</p>
       <p>ヨガというと、身体を動かすことをイメージする人が多いかもしれません。</p>
       <p>でも、私が大切にしているのは、身体をほぐすことだけではありません。</p>
       <p>自分の心に気づくこと。<br />自分の感覚を大切にすること。<br />誰かの正解や世間の常識に合わせるのではなく、自分自身とつながっていくこと。</p>
@@ -33,4 +34,7 @@ import Crumbs from '../components/Crumbs.astro';
 <style>
   @media (max-width:560px){h1.hand{font-size:21px !important;letter-spacing:0}}
   .prose h2{font-size:21px}
+  /* 心のヨガの核心。サイト全体の土台の言葉 */
+  .prose p.kaku{margin:0 0 56px;padding:28px 8px;border-top:1px solid #D9CDBE;border-bottom:1px solid #D9CDBE;text-align:center;font-family:var(--hand);font-size:20px;line-height:2}
+  @media (max-width:560px){.prose p.kaku{font-size:17px;text-align:left;padding:24px 4px}}
 </style>
