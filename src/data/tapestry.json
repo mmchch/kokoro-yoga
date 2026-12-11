@@ -2,5 +2,5 @@
   "_memo": "みんなの糸（読者の声）の設定。formUrl が空のあいだは、ボタンもタペストリーも出ない",
   "formUrl": "",
   "talkEntry": "",
-  "csvUrl": ""
+  "csvUrl": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQDK6H7zhbhcY6-TlQVUH3Y23w_41KwaeplOeX_8rrLDG6yBqMF8OBEopDbl8P1RajgAnq6f4qqGlfg/pub?gid=683014850&single=true&output=csv"
 }

@@ -32,6 +32,9 @@ function parse(s) {
   return rows;
 }
 const [head = [], ...rows] = parse(csv.replace(/^﻿/, ''));
+console.log('見出し:', head.join(' | '));
+// 安全のため：メールアドレスや同意欄が混ざっていたら（公開用タブの式のまちがい）、何も載せずに止まる
+if (head.some((h) => /メール|mail|掲載について|同意/i.test(h))) { console.error('公開してはいけない列が入っている。公開用タブの式を確認'); process.exit(1); }
 const col = (test) => head.findIndex((h) => test(h.trim()));
 const iTime = col((h) => /タイムスタンプ|timestamp/i.test(h));
 const iTalk = col((h) => h.includes('お話'));
