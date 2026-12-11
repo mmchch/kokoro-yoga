@@ -49,9 +49,10 @@ export const TAPESTRY_ON = Boolean(tapestry.formUrl);
 export function formLink(talk?: { id: string; title: string }): string {
   if (!tapestry.formUrl) return '';
   const u = new URL(tapestry.formUrl);
-  if (talk && tapestry.talkEntry) {
+  // タペストリーのページから来たときも空にならないよう「タペストリーのページから」と入れる（必須の質問にできる）
+  if (tapestry.talkEntry) {
     u.searchParams.set('usp', 'pp_url');
-    u.searchParams.set(tapestry.talkEntry, `${talk.title}（${talk.id}）`);
+    u.searchParams.set(tapestry.talkEntry, talk ? `${talk.title}（${talk.id}）` : 'タペストリーのページから');
   }
   return u.href;
 }
