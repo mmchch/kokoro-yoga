@@ -1,6 +1,6 @@
 {
   "_memo": "みんなの糸（読者の声）の設定。formUrl が空のあいだは、ボタンもタペストリーも出ない",
-  "formUrl": "",
-  "talkEntry": "",
+  "formUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdEY-gjcJ3GdjLqgHe6a9tH5uCUgPlr_5N9Bz-HOwl9VnGCIg/viewform",
+  "talkEntry": "entry.703667339",
   "csvUrl": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQDK6H7zhbhcY6-TlQVUH3Y23w_41KwaeplOeX_8rrLDG6yBqMF8OBEopDbl8P1RajgAnq6f4qqGlfg/pub?gid=683014850&single=true&output=csv"
 }
