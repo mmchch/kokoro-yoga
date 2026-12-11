@@ -1,0 +1,16 @@
+---
+// いちばん大事な一言（トップと日付のお話一覧の上に）
+interface Props { sub?: string }
+const { sub } = Astro.props;
+---
+<div class="invite">
+  <p class="invite-main hand">その日、その日で、<br class="invite-br" />今、心惹かれるお話を<br class="invite-br" />読んでみてください。</p>
+  {sub && <p class="invite-sub">{sub}</p>}
+</div>
+<style>
+  .invite{margin:32px auto 0;max-width:520px;padding:22px 20px;border-top:1px solid var(--accent);border-bottom:1px solid var(--accent);text-align:center}
+  .invite-main{margin:0;font-size:22px;line-height:1.8;color:var(--accent-dark);word-break:auto-phrase}
+  .invite-sub{margin:8px 0 0;font-size:14px;color:var(--sub)}
+  .invite-br{display:none}
+  @media (max-width:560px){.invite-main{font-size:19px}.invite-br{display:inline}}
+</style>
