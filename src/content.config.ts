@@ -28,4 +28,16 @@ const talks = defineCollection({
   }),
 });
 
-export const collections = { classes, talks };
+// 実況・心のヨガ：心のヨガを今の暮らしで実践している記録。1話＝1ファイル（ファイル名は始まりの日付）
+const jikkyo = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/jikkyo' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.string(),                   // 始まりの日（2026-12-10）
+    hitokoto: z.array(z.string()).default([]),   // めぐみさんのひとこと
+    posted: z.string().optional(),      // 載せた日
+    museum: z.array(z.object({ label: z.string(), href: z.string() })).default([]), // 博物館で見る（博物館の中のパス）
+  }),
+});
+
+export const collections = { classes, talks, jikkyo };
