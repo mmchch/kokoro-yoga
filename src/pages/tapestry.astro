@@ -5,15 +5,15 @@ import Crumbs from '../components/Crumbs.astro';
 import Voice from '../components/Voice.astro';
 import Loom from '../components/Loom.astro';
 import { voices, TAPESTRY_ON, formLink } from '../lib';
-// みんなで織るタペストリー：読んだ人の声（掲載に✓が付いたもの）を、色とりどりの糸として織っていくページ
+// こころの糸のタペストリー：読んだ人の声（掲載に✓が付いたもの）を、色とりどりの糸として織っていくページ
 const talks = await getCollection('talks');
 const title = (id: string) => talks.find((t) => t.id === id)?.data.title;
 ---
-<Base title="みんなで織るタペストリー" description="お話を読んで思い出したこと、気づいたこと、小さな変化。読んだ人の言葉を一本の糸として、みんなでタペストリーを織っています。">
+<Base title="こころの糸のタペストリー" description="お話を読んで思い出したこと、気づいたこと、小さな変化。読んだ人の言葉を一本の糸として、みんなでタペストリーを織っています。">
   <main class="narrow" style="padding-top:28px;padding-bottom:88px">
-    <Crumbs items={[{ label: 'みんなで織るタペストリー' }]} />
+    <Crumbs items={[{ label: 'こころの糸のタペストリー' }]} />
     <p class="label">みんなの糸</p>
-    <h1 class="hand" style="margin:0 0 28px;font-size:28px;line-height:1.6">みんなで織るタペストリー</h1>
+    <h1 class="hand" style="margin:0 0 28px;font-size:28px;line-height:1.6">こころの糸のタペストリー</h1>
     <div class="prose">
       <h2 style="margin-top:0">あなたの物語も、ここに。</h2>
       <p>心のヨガのお話を読んで、何か感じたことはありますか？</p>
