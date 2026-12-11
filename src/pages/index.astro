@@ -37,7 +37,7 @@ const items: Item[] = [
           <span class="ky-text">
           <span class="label" style="display:block;margin:0 0 4px">{dateLabel(it.date)}・{it.kind}</span>
           <span class="hand" style="display:block;font-size:22px;line-height:1.5;margin:0 0 6px">{it.title}</span>
-          {it.count ? <span class="ky-lead">全{it.count}話</span> : it.lead && <span class="ky-lead">{it.lead}</span>}
+          {it.count ? <span class="ky-lead">{it.count}のお話</span> : it.lead && <span class="ky-lead">{it.lead}</span>}
           </span>
         </a>
       ))}
