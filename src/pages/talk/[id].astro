@@ -64,6 +64,7 @@ const next = i >= 0 && i < sibs.length - 1 ? sibs[i + 1] : undefined;
     )}
     <p class="ky-foot">
       {cls && <><a href={`/class/${cls.id}/`}>{dateLabel(cls.data.date)}のお話一覧</a><span aria-hidden="true">｜</span></>}
+      <a href="/kotoba/">ほぐれることば</a><span aria-hidden="true">｜</span>
       <a href={`${SCHOOL}/yoga-class-intro.html`} target="_blank" rel="noopener">心のヨガクラスについて（教室HP）</a>
     </p>
   </main>
