@@ -11,20 +11,21 @@ export async function getStaticPaths() {
 const { c } = Astro.props;
 const talks = (await getCollection('talks', (t) => t.data.class === c.id)).sort((a, b) => (a.data.part ?? 0) - (b.data.part ?? 0));
 // シェア用の説明文：いつのクラスか＋お話の題
-const desc = `${dateLabel(c.data.date)}の${c.data.kind}のお話、全${talks.length}話。` + talks.map((t) => t.data.title).join('／');
+const desc = `${dateLabel(c.data.date)}の${c.data.kind}の${talks.length}のお話。どんな順番でも、途中からでも大丈夫。` + talks.map((t) => t.data.title).join('／');
 ---
 <Base title={c.data.title} description={desc.length > 120 ? `${desc.slice(0, 120)}…` : desc}>
   <main class="narrow" style="padding-top:28px;padding-bottom:88px">
     <Crumbs items={[{ label: `${dateLabel(c.data.date)}のお話一覧` }]} />
     <p class="label" style="text-align:center">{dateLabel(c.data.date)}の{c.data.kind}</p>
     <h1 class="hand" style="margin:0 0 12px;font-size:32px;line-height:1.5;text-align:center">{c.data.title}</h1>
-    {c.data.posted && <p style="margin:0 0 40px;font-size:12px;color:var(--mute);text-align:center">{dateLabel(c.data.posted)} 掲載</p>}
+    {c.data.posted && <p style="margin:0 0 20px;font-size:12px;color:var(--mute);text-align:center">{dateLabel(c.data.posted)} 掲載</p>}
+    <p style="margin:0 0 36px;font-size:15px;color:var(--sub);text-align:center">どんな順番でも、途中からでも大丈夫。<br />気になるお話から、どうぞ。</p>
     <ol class="ky-list">
       {talks.map((t) => (
         <li>
           <a href={`/talk/${t.id}/`} class="ky-row">
             <span class="ky-text">
-              <span class="num">{t.data.part}</span><span class="hand" style="font-size:21px">{t.data.title}</span>
+              <span class="ky-dot" aria-hidden="true"></span><span class="hand" style="font-size:21px">{t.data.title}</span>
               {t.data.hitokoto[0] && <span class="ky-lead">{t.data.hitokoto[0]}</span>}
             </span>
             {firstImage(t.body) && <img class="ky-thumb" src={firstImage(t.body)} alt="" loading="lazy" />}
@@ -40,7 +41,8 @@ const desc = `${dateLabel(c.data.date)}の${c.data.kind}のお話、全${talks.l
   .ky-list li{border-bottom:1px solid var(--line)}
   .ky-list a{display:block;padding:22px 0;color:var(--ink);text-decoration:none}
   .ky-list a:hover .hand{text-decoration:underline}
-  .ky-lead{display:block;margin:6px 0 0 36px;font-size:15px;line-height:1.8;color:var(--sub)}
+  .ky-dot{display:inline-block;width:8px;height:8px;margin:0 12px 0 2px;border-radius:50%;background:var(--accent);opacity:.6;vertical-align:5px}
+  .ky-lead{display:block;margin:6px 0 0 22px;font-size:15px;line-height:1.8;color:var(--sub)}
   .ky-row{display:flex !important;gap:16px;align-items:center}
   .ky-text{flex:1;min-width:0}
   .ky-thumb{width:120px;height:80px;object-fit:cover;border-radius:6px;flex:none}

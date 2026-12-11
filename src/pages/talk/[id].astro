@@ -21,7 +21,7 @@ const next = i >= 0 && i < sibs.length - 1 ? sibs[i + 1] : undefined;
   <main class="narrow" style="padding-top:28px;padding-bottom:88px">
     <Crumbs items={cls ? [{ label: `${dateLabel(cls.data.date)}のお話一覧`, href: `/class/${cls.id}/` }, { label: d.title }] : [{ label: d.title }]} />
     {cls ? (
-      <p class="label"><a href={`/class/${cls.id}/`} style="color:inherit">{dateLabel(cls.data.date)} ・ {cls.data.kind}「{cls.data.title}」（{d.part}／{sibs.length}）</a></p>
+      <p class="label"><a href={`/class/${cls.id}/`} style="color:inherit">{dateLabel(cls.data.date)} ・ {cls.data.kind}「{cls.data.title}」</a></p>
     ) : (
       <p class="label">{dateLabel(d.date)}</p>
     )}
@@ -47,12 +47,12 @@ const next = i >= 0 && i < sibs.length - 1 ? sibs[i + 1] : undefined;
     )}
     {(prev || next) && (
       <nav class="ky-pn" aria-label="前後のお話">
-        {prev ? <a class="ky-btn" href={`/talk/${prev.id}/`}><span class="ky-where">← 前のお話</span><span class="hand ky-name">{prev.data.part}. {prev.data.title}</span></a> : <span></span>}
-        {next ? <a class="ky-btn ky-next" href={`/talk/${next.id}/`}><span class="ky-where">次のお話 →</span><span class="hand ky-name">{next.data.part}. {next.data.title}</span></a> : <span></span>}
+        {prev ? <a class="ky-btn" href={`/talk/${prev.id}/`}><span class="ky-where">← 前のお話</span><span class="hand ky-name">{prev.data.title}</span></a> : <span></span>}
+        {next ? <a class="ky-btn ky-next" href={`/talk/${next.id}/`}><span class="ky-where">次のお話 →</span><span class="hand ky-name">{next.data.title}</span></a> : <span></span>}
       </nav>
     )}
     <p class="ky-foot">
-      {cls && <><a href={`/class/${cls.id}/`}>{dateLabel(cls.data.date)}のお話の一覧（全{sibs.length}話）</a><span aria-hidden="true">｜</span></>}
+      {cls && <><a href={`/class/${cls.id}/`}>{dateLabel(cls.data.date)}のお話一覧</a><span aria-hidden="true">｜</span></>}
       <a href={`${SCHOOL}/yoga-class-intro.html`} target="_blank" rel="noopener">心のヨガクラスについて（教室HP）</a>
     </p>
   </main>
