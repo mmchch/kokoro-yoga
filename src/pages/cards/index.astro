@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import QuoteCard from '../../components/QuoteCard.astro';
+import data from '../../data/cards.json';
+// ことばのお守りカードの一覧。カードを押すと、訳・一言・英語のヒントのページへ。増やすときは src/data/cards.json に足すだけ（新しいものが上）
+const cards = [...data.cards].reverse();
+---
+<Base title={data.title} description="心がほぐれることばを、お守りのようなカードにしました。英語のことばには日本語の訳と英語のヒントつき。">
+  <main class="wrap" style="padding-top:28px;padding-bottom:88px;max-width:980px">
+    <Crumbs items={[{ label: data.title }]} />
+    <p class="label">{data.title}</p>
+    <h1 class="hand" style="margin:0 0 20px;font-size:30px;line-height:1.6">{data.title}</h1>
+    <p class="cd-lead">{data.lead.split('\n').map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>
+    <div class="cd-grid">
+      {cards.map((c) => (
+        <a href={`/cards/${c.id}/`} class="cd-item">
+          <QuoteCard card={c} size="small" />
+          <span class="cd-ja">{c.ja.replace(/\n/g, '')}</span>
+        </a>
+      ))}
+    </div>
+    <p style="margin-top:56px;text-align:center;font-size:15px"><a href="/kotoba/">ほぐれることば →</a>　<a href="/">お話の一覧へ →</a></p>
+  </main>
+</Base>
+<style>
+  .cd-lead{margin:0 0 40px;color:var(--sub);font-size:15px;line-height:2}
+  .cd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:36px 28px}
+  .cd-item{display:block;color:var(--ink);text-decoration:none}
+  .cd-item:hover .cd-ja{color:var(--accent)}
+  .cd-ja{display:block;margin-top:12px;font-size:14px;line-height:1.8;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  @media (max-width:560px){.cd-grid{grid-template-columns:1fr 1fr;gap:28px 14px}.cd-ja{font-size:13px}}
+</style>
