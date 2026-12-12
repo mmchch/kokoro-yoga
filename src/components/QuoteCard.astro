@@ -1,0 +1,27 @@
+---
+// ことばカードの「カード」の部分（背景＋英語の原文＋言った人）
+interface Props { card: any; size?: 'big' | 'small'; }
+const { card, size = 'big' } = Astro.props;
+const bg = card.bg ?? {};
+const style = bg.photo ? `background-image:linear-gradient(rgba(40,32,26,.38),rgba(40,32,26,.38)),url(${bg.photo})` : '';
+const by = card.by || '作者不明';
+---
+<figure class={`qc qc-${size} ${bg.photo ? 'qc-photo' : `qc-${bg.tone ?? 'kinari'}`}`} style={style}>
+  <blockquote lang="en" class="qc-en">{card.en.split('\n').map((l: string, i: number) => <>{i > 0 && <br />}{l}</>)}</blockquote>
+  <figcaption lang="en" class="qc-by">— {by}</figcaption>
+</figure>
+<style>
+  .qc{position:relative;margin:0;aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:center;padding:12% 11%;border-radius:6px;background-size:cover;background-position:center;color:var(--ink)}
+  .qc::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .45 0 0 0 .25 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .qc-kinari{background:radial-gradient(circle at 30% 20%,#FBF8F2,#EFE6D6 70%,#E6DAC5)}
+  .qc-sora{background:radial-gradient(circle at 70% 15%,#F4F1EA,#DCE3E2 60%,#C9D3D1)}
+  .qc-tsuchi{background:radial-gradient(circle at 30% 80%,#F1E7DA,#DFCDB8 65%,#CDB79C)}
+  .qc-mori{background:radial-gradient(circle at 25% 20%,#F2F1E8,#DCE0CC 60%,#C5CCB0)}
+  .qc-yuuhi{background:radial-gradient(circle at 50% 100%,#F6DFC8,#F3E9DD 55%,#F7F2EA)}
+  .qc-photo{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+  .qc-en{position:relative;z-index:1;margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(20px,4.6vw,30px);line-height:1.45;text-wrap:balance}
+  .qc-by{position:relative;z-index:1;margin-top:1.4em;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(14px,3vw,18px);letter-spacing:.06em;opacity:.8}
+  .qc-small{padding:12% 10%}
+  .qc-small .qc-en{font-size:clamp(15px,2.2vw,19px)}
+  .qc-small .qc-by{font-size:13px}
+</style>

@@ -1,0 +1,76 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import QuoteCard from '../../components/QuoteCard.astro';
+import { dateLabel } from '../../lib';
+import data from '../../data/cards.json';
+// カード1枚のページ：カード → 日本語訳 → めぐみの一言 → English TIP → 補足 → つながりのあるお話
+export function getStaticPaths() {
+  const list = data.cards;
+  return list.map((card, i) => ({ params: { id: card.id }, props: { card, prev: list[i - 1], next: list[i + 1] } }));
+}
+const { card, prev, next } = Astro.props as any;
+const talks = await getCollection('talks');
+const byId = new Map(talks.map((t) => [t.id, t]));
+const rel = (card.talks ?? []).map((id: string) => byId.get(id)).filter(Boolean);
+const by = card.by || '作者不明';
+const br = (s: string) => s.split('\n');
+---
+<Base title={`${card.en.split('\n')[0]}`} description={`${card.ja.replace(/\n/g, '')}（${by}）`} image={card.bg?.photo}>
+  <main class="narrow" style="padding-top:28px;padding-bottom:88px">
+    <Crumbs items={[{ label: data.title, href: '/cards/' }, { label: by }]} />
+    <div class="cp-card"><QuoteCard card={card} /></div>
+    {card.byNote && <p class="cp-bynote">{card.byNote}</p>}
+
+    <section class="cp-ja">
+      <p class="hand">{br(card.ja).map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>
+      {card.jaBy && <p class="cp-jaby">（{card.jaBy}）</p>}
+    </section>
+
+    {card.meg && (
+      <section class="cp-meg">
+        <p class="cp-h">めぐみの一言</p>
+        <p>{br(card.meg).map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>
+      </section>
+    )}
+
+    {card.tip?.length > 0 && (
+      <div class="tip">
+        <p class="tip-head">English TIP</p>
+        {card.tip.map((t: string) => <p>{t}</p>)}
+      </div>
+    )}
+
+    {card.note && (
+      <aside class="note"><strong style="font-size:13px;color:var(--accent)">補足</strong><br />{card.note}</aside>
+    )}
+
+    {rel.length > 0 && (
+      <section class="cp-rel">
+        <p class="cp-h">このことばと響きあうお話</p>
+        <ul>{rel.map((t: any) => <li><a href={`/talk/${t.id}/`}>{dateLabel(t.data.class ?? t.data.date)}「{t.data.title}」</a></li>)}</ul>
+      </section>
+    )}
+
+    <nav class="cp-nav">
+      {prev ? <a href={`/cards/${prev.id}/`}>← 前のカード</a> : <span />}
+      <a href="/cards/">カードの一覧</a>
+      {next ? <a href={`/cards/${next.id}/`}>次のカード →</a> : <span />}
+    </nav>
+  </main>
+</Base>
+<style>
+  .cp-card{max-width:480px;margin:0 auto}
+  .cp-bynote{max-width:480px;margin:10px auto 0;text-align:right;font-size:13px;color:var(--mute)}
+  .cp-ja{margin:44px 0 36px;text-align:center}
+  .cp-ja .hand{margin:0;font-size:21px;line-height:1.9;word-break:auto-phrase;text-wrap:pretty}
+  .cp-jaby{margin:6px 0 0;font-size:13px;color:var(--mute)}
+  .cp-h{margin:0 0 6px;font-size:13px;letter-spacing:.15em;color:var(--accent);font-weight:700}
+  .cp-meg{margin:0 0 28px;padding:18px 22px;background:var(--bg2);border-radius:6px;font-size:15px;line-height:1.9}
+  .cp-meg p:last-child{margin:0}
+  .cp-rel{margin-top:40px}
+  .cp-rel ul{margin:0;padding-left:1.2em;font-size:15px;line-height:2}
+  .cp-nav{display:flex;justify-content:space-between;gap:12px;margin-top:56px;font-size:14px}
+  @media (max-width:560px){.cp-ja .hand{font-size:18px}}
+</style>

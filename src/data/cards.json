@@ -1,0 +1,60 @@
+{
+  "_memo": "英語のことばカード。カードを増やすときは cards に1つ足すだけ。kind: quote＝人の言葉／own＝めぐみの画像言葉（#loosenmindyoga）。bg: photo（/images/cards/〜.jpg）か tone（kinari・sora・tsuchi・mori・yuuhi）。by が空なら「作者不明」。meg が空のあいだは「めぐみの一言」は出ない。talks はつながりのあるお話のid",
+  "title": "英語のことばカード",
+  "lead": "心がほぐれる英語のことばを、カードにしました。\n日本語の訳と、ちょっとした英語のヒントもどうぞ。",
+  "cards": [
+    {
+      "id": "self-acceptance",
+      "kind": "quote",
+      "en": "Yoga is not about self-improvement.\nIt's about self-acceptance.",
+      "by": "Gurmukh",
+      "byNote": "グルムク・カウル・カルサ（クンダリーニヨガの先生）",
+      "ja": "ヨガは、自己改善することではなく、\n自分自身を受け入れること。",
+      "jaBy": "めぐみ訳",
+      "meg": "",
+      "tip": [
+        "self-improvement＝自分をより良くすること。self-acceptance＝ありのままの自分を受け入れること。",
+        "self- を付けると「自分を〜」の言葉になります（self-care、self-love なども仲間）。",
+        "not about A, it's about B＝「大事なのはAじゃなくて、B」。"
+      ],
+      "note": "",
+      "bg": { "tone": "kinari" },
+      "talks": ["20201208-2", "20201208-3", "20201013-3"]
+    },
+    {
+      "id": "candles",
+      "kind": "quote",
+      "en": "Thousands of candles can be lit from a single candle, and the life of the candle will not be shortened.\nHappiness never decreases from being shared.",
+      "by": "Buddha",
+      "byNote": "ブッダの言葉として広まっている言葉",
+      "ja": "一本のろうそくから、何千本ものろうそくに火を灯すことができる。\nそれでも、そのろうそくの命が短くなることはない。\n幸せは、分かち合っても減ることはない。",
+      "jaBy": "",
+      "meg": "",
+      "tip": [
+        "lit＝light（火を灯す）の過去分詞。can be lit で「灯すことができる」。",
+        "shortened＝短くされる（short＋en で「短くする」）。decrease＝減る（反対は increase）。",
+        "from being shared＝「分かち合われることで」。"
+      ],
+      "note": "この英語の言葉は、ブッダ本人の言葉そのままではありません。もとになったのは、中国に最初に伝わったお経のひとつとされる『四十二章経』の、たいまつのたとえです。人の良い行いを見て一緒に喜ぶと、大きな福がある。その福は、一本のたいまつの火を何千人が分けて持っていっても、もとの火はそのまま燃えているように、減らない、というお話。今の英語の形は、仏教伝道協会の『Teachings of Buddha（仏教聖典）』の英文に近いものです。",
+      "bg": { "tone": "yuuhi" },
+      "talks": ["20200519-14", "20200519-15"]
+    },
+    {
+      "id": "listen-to-your-heart",
+      "kind": "quote",
+      "en": "Listen to your heart.",
+      "by": "",
+      "byNote": "",
+      "ja": "自分の心の声を、聴いてみて。",
+      "jaBy": "",
+      "meg": "",
+      "tip": [
+        "listen to＝（意識して）耳を傾ける。hear は「自然に聞こえてくる」。",
+        "heart は「心臓」と「心・本当の気持ち」の両方。follow your heart（心の向く方へ）も仲間です。"
+      ],
+      "note": "",
+      "bg": { "tone": "sora" },
+      "talks": ["20201020-7", "20201208-10", "20201013-11"]
+    }
+  ]
+}
