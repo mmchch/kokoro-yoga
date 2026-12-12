@@ -3,10 +3,10 @@ import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import QuoteCard from '../../components/QuoteCard.astro';
 import data from '../../data/cards.json';
-// 英語のことばカードの一覧。カードを押すと、訳・一言・英語のヒントのページへ。増やすときは src/data/cards.json に足すだけ（新しいものが上）
+// ことばのお守りカードの一覧。カードを押すと、訳・一言・英語のヒントのページへ。増やすときは src/data/cards.json に足すだけ（新しいものが上）
 const cards = [...data.cards].reverse();
 ---
-<Base title={data.title} description="心がほぐれる英語のことばをカードにしました。日本語の訳と、ちょっとした英語のヒントつき。">
+<Base title={data.title} description="心がほぐれることばを、お守りのようなカードにしました。英語のことばには日本語の訳と英語のヒントつき。">
   <main class="wrap" style="padding-top:28px;padding-bottom:88px;max-width:980px">
     <Crumbs items={[{ label: data.title }]} />
     <p class="label">{data.title}</p>

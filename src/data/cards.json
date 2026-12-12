@@ -1,7 +1,7 @@
 {
-  "_memo": "英語のことばカード。カードを増やすときは cards に1つ足すだけ。kind: quote＝人の言葉／own＝めぐみの画像言葉（#loosenmindyoga）。bg: photo（/images/cards/〜.jpg）か tone（kinari・sora・tsuchi・mori・yuuhi）。by が空なら「作者不明」。meg が空のあいだは「めぐみの一言」は出ない。talks はつながりのあるお話のid",
-  "title": "英語のことばカード",
-  "lead": "心がほぐれる英語のことばを、カードにしました。\n日本語の訳と、ちょっとした英語のヒントもどうぞ。",
+  "_memo": "ことばのお守りカード。カードを増やすときは cards に1つ足すだけ。kind: quote＝人の言葉／own＝めぐみの画像言葉（#loosenmindyoga）。bg: photo（/images/cards/〜.jpg）か tone（kinari・sora・tsuchi・mori・yuuhi）。by が空なら「作者不明」。meg が空のあいだは「めぐみの一言」は出ない。talks はつながりのあるお話のid",
+  "title": "ことばのお守りカード",
+  "lead": "心がほぐれることばを、お守りのようなカードにしました。\n英語のことばには、日本語の訳と、ちょっとした英語のヒントをつけています。",
   "cards": [
     {
       "id": "self-acceptance",
