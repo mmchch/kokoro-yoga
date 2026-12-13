@@ -1,0 +1,27 @@
+# ことばのお守りカード：毎朝6時ごろ（日本時間）、出番待ちから2枚（人の言葉1・めぐみの言葉1）を公開する
+# 出番待ちが空の日は何もしない。今すぐ出したいときは Actions →「今日のお守りカードを出す」→ Run workflow
+name: 今日のお守りカードを出す
+on:
+  schedule:
+    - cron: '3 21 * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency: cards
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/release-cards.mjs
+      - name: 変わったときだけ保存
+        run: |
+          if git diff --quiet src/data/cards.json; then echo 'かわりなし'; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/data/cards.json src/data/cards-queue.json
+          git commit -m '今日のお守りカード'
+          git push

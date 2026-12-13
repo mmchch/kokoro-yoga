@@ -1,0 +1,4 @@
+{
+  "_memo": "出番待ちのカード（メグさんが確認ずみのものだけ入れる）。毎朝6時ごろ、quote と own を1枚ずつ cards.json に移して公開する。書き方は cards.json と同じ。own は image に /images/cards/〜.jpg、text に画像の中の言葉",
+  "queue": []
+}

@@ -14,19 +14,20 @@ const { card, prev, next } = Astro.props as any;
 const talks = await getCollection('talks');
 const byId = new Map(talks.map((t) => [t.id, t]));
 const rel = (card.talks ?? []).map((id: string) => byId.get(id)).filter(Boolean);
-const by = card.by || '作者不明';
+const by = card.kind === 'own' ? 'めぐみ' : (card.by || '作者不明');
+const ja = card.ja ?? '';
 const br = (s: string) => s.split('\n');
 ---
-<Base title={`${card.en.split('\n')[0]}`} description={`${card.ja.replace(/\n/g, '')}（${by}）`} image={card.bg?.photo}>
+<Base title={(card.en ?? card.text ?? '').split('\n')[0]} description={`${(ja || card.text || '').replace(/\n/g, '')}（${by}）`} image={card.image ?? card.bg?.photo}>
   <main class="narrow" style="padding-top:28px;padding-bottom:88px">
     <Crumbs items={[{ label: data.title, href: '/cards/' }, { label: by }]} />
     <div class="cp-card"><QuoteCard card={card} /></div>
     {card.byNote && <p class="cp-bynote">{card.byNote}</p>}
 
-    <section class="cp-ja">
-      <p class="hand">{br(card.ja).map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>
+    {ja && <section class="cp-ja">
+      <p class="hand">{br(ja).map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>
       {card.jaBy && <p class="cp-jaby">（{card.jaBy}）</p>}
-    </section>
+    </section>}
 
     {card.meg && (
       <section class="cp-meg">
