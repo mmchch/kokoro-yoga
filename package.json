@@ -8,7 +8,8 @@
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "page-flip": "^2.0.7"
   },
   "private": true,
   "type": "module"
