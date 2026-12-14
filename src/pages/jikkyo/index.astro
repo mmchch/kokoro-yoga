@@ -6,12 +6,12 @@ import { dateKey, dateLabel } from '../../lib';
 // 実況・心のヨガ：一覧。src/content/jikkyo/ にファイルを足すだけで増える（新しい順）
 const items = (await getCollection('jikkyo')).sort((a, b) => dateKey(b.data.date) - dateKey(a.data.date));
 ---
-<Base title="実況・心のヨガ" description="心の声に従うことで、自分の人生が色とりどりになっていく。その過程を、実況します。">
+<Base title="実況・心のヨガ" description="心の声に従うことで、自分の人生が色とりどりになっていく。私自身が日々心のヨガを実践して、その過程を、ここで実況します😊">
   <main class="narrow" style="padding-top:28px;padding-bottom:88px">
     <Crumbs items={[{ label: '実況・心のヨガ' }]} />
     <p class="label">実況・心のヨガ</p>
     <h1 class="hand" style="margin:0 0 20px;font-size:30px;line-height:1.6">実況・心のヨガ</h1>
-    <p class="jk-lead">心の声に従うことで、自分の人生が色とりどりになっていく。<br />その過程を、実況します。</p>
+    <p class="jk-lead">心の声に従うことで、自分の人生が色とりどりになっていく。<br />私自身が日々心のヨガを実践して、その過程を、ここで実況します😊</p>
     {items.map((it) => (
       <a href={`/jikkyo/${it.id}/`} class="jk-item">
         <span class="label" style="display:block;margin:0 0 4px">{dateLabel(it.data.date)}</span>
