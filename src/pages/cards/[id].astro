@@ -42,6 +42,14 @@ const br = (s: string) => s.split('\n');
       <div class="tip">
         <p class="tip-head">English TIP</p>
         {card.tip.map((t: string) => <p>{t}</p>)}
+        {(card.katamari ?? []).map((k: any) => (
+          <div class="kt">
+            <p class="kt-h">塊で覚えよう</p>
+            <p class="kt-form" lang="en">{k.form}{k.hint && <span>（{k.hint}）</span>}</p>
+            <p class="kt-lead">＿＿を入れかえると、いろんな場面で使えます。</p>
+            <ul>{k.ex.map((e: string[]) => <li><span lang="en">{e[0]}</span><span class="kt-ja">{e[1]}</span></li>)}</ul>
+          </div>
+        ))}
       </div>
     )}
 
@@ -74,6 +82,14 @@ const br = (s: string) => s.split('\n');
   .cp-h{margin:0 0 6px;font-size:13px;letter-spacing:.15em;color:var(--accent);font-weight:700}
   .cp-meg{margin:0 0 28px;padding:18px 22px;background:var(--bg2);border-radius:6px;font-size:15px;line-height:1.9}
   .cp-meg p:last-child{margin:0}
+  .kt{margin-top:14px;padding-top:12px;border-top:1px dashed #D9CDBE}
+  .kt-h{margin:0 0 4px !important;font-size:12px;letter-spacing:.15em;color:var(--accent);font-weight:700}
+  .kt-form{margin:0 !important;font-size:16px;font-weight:700;color:var(--ink)}
+  .kt-form span{font-size:12px;font-weight:400;color:var(--sub)}
+  .kt-lead{margin:2px 0 6px !important;font-size:12px;color:var(--mute)}
+  .kt ul{margin:0;padding-left:1.1em}
+  .kt li{margin:0 0 6px}
+  .kt-ja{display:block;font-size:13px;color:var(--sub)}
   .cp-rel{margin-top:40px}
   .cp-rel ul{margin:0;padding-left:1.2em;font-size:15px;line-height:2}
   .cp-nav{display:flex;justify-content:space-between;gap:12px;margin-top:56px;font-size:14px}
