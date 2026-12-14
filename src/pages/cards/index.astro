@@ -12,6 +12,7 @@ const cards = [...data.cards].reverse(); // 新しく出たものが上
     <p class="label">{data.title}</p>
     <h1 class="hand" style="margin:0 0 20px;font-size:30px;line-height:1.6">{data.title}</h1>
     <p class="cd-lead">{data.lead.split('\n').map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>
+    {data.cards.some((c: any) => c.kind === 'own') && <p class="cd-book"><a href="/cards/book/">めぐみの写真とことばを、本のようにめくって見る →</a></p>}
     <div class="cd-grid">
       {cards.map((c) => (
         <a href={`/cards/${c.id}/`} class="cd-item">
@@ -25,6 +26,7 @@ const cards = [...data.cards].reverse(); // 新しく出たものが上
 </Base>
 <style>
   .cd-lead{margin:0 0 40px;color:var(--sub);font-size:15px;line-height:2}
+  .cd-book{margin:-20px 0 36px;font-size:15px}
   .cd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:36px 28px}
   .cd-item{display:block;color:var(--ink);text-decoration:none}
   .cd-item:hover .cd-ja{color:var(--accent)}
