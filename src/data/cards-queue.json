@@ -20,6 +20,68 @@
       },
       "talks": [
         "20200519-10"
+      ],
+      "katamari": [
+        {
+          "form": "The ＿＿er …, the ＿＿er ….",
+          "ex": [
+            [
+              "The more you laugh, the happier you feel.",
+              "笑えば笑うほど、幸せな気分になる。"
+            ],
+            [
+              "The slower you breathe, the calmer you become.",
+              "ゆっくり呼吸するほど、落ち着いてくる。"
+            ],
+            [
+              "The more you practice, the easier it gets.",
+              "練習すればするほど、楽になる。"
+            ],
+            [
+              "The sooner, the better.",
+              "早ければ早いほどいい。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jibun-no-kankaku",
+      "kind": "own",
+      "image": "/images/cards/jibun-no-kankaku.jpg",
+      "text": "自分の感覚を信じて。\n自分がどうありたいか。",
+      "en": "Trust your own senses.\nHow do you want to be?",
+      "meg": "",
+      "tip": [
+        "trust＝信じて任せる（believe より「預ける」感じ）。",
+        "be は「ある・いる」。How do you want to be? で「どうありたい？」"
+      ],
+      "katamari": [
+        {
+          "form": "How do you want to ＿＿?",
+          "hint": "to のあとに動詞",
+          "ex": [
+            [
+              "How do you want to spend your weekend?",
+              "週末はどう過ごしたい？"
+            ],
+            [
+              "How do you want to feel tomorrow morning?",
+              "明日の朝、どんな気分でいたい？"
+            ],
+            [
+              "How do you want to live your life?",
+              "どんなふうに生きていきたい？"
+            ],
+            [
+              "How do you want to celebrate your birthday?",
+              "誕生日はどうお祝いしたい？"
+            ]
+          ]
+        }
+      ],
+      "talks": [
+        "20201013-11"
       ]
     },
     {
@@ -41,7 +103,66 @@
       },
       "talks": [
         "20201020-7"
+      ],
+      "katamari": [
+        {
+          "form": "Listen to ＿＿, it ＿＿s.",
+          "ex": [
+            [
+              "Listen to your body, it knows.",
+              "体の声を聴いて。体は知っている。"
+            ],
+            [
+              "Listen to the river, it sings.",
+              "川に耳を傾けて。川は歌っている。"
+            ],
+            [
+              "Listen to the birds, they're calling.",
+              "鳥の声を聴いて。呼びかけている。"
+            ],
+            [
+              "Listen to your tired legs, they need a rest.",
+              "疲れた脚の声を聴いて。休みたがっている。"
+            ]
+          ]
+        }
       ]
+    },
+    {
+      "id": "kono-kankaku",
+      "kind": "own",
+      "image": "/images/cards/kono-kankaku.jpg",
+      "text": "この感覚が、\nどこに自分を連れて行こうとも、\n安心してついて行く。",
+      "en": "Wherever this feeling takes me,\nI follow it with peace of mind.",
+      "meg": "",
+      "tip": [
+        "wherever＝どこへ〜しようとも。take 人 to〜＝人を〜へ連れて行く。",
+        "peace of mind＝安心。"
+      ],
+      "katamari": [
+        {
+          "form": "Wherever ＿＿, ＿＿.",
+          "ex": [
+            [
+              "Wherever you go, I'm with you.",
+              "どこへ行っても、私はあなたと一緒。"
+            ],
+            [
+              "Wherever you are, take a deep breath.",
+              "どこにいても、深呼吸してみて。"
+            ],
+            [
+              "Wherever life takes me, I'll be okay.",
+              "人生がどこへ連れて行こうとも、私は大丈夫。"
+            ],
+            [
+              "Wherever you sit, you can meditate.",
+              "どこに座っていても、瞑想はできる。"
+            ]
+          ]
+        }
+      ],
+      "talks": []
     },
     {
       "id": "soul-directs",
@@ -63,7 +184,69 @@
       "talks": [
         "20201020-7"
       ],
-      "title": "ハートのシグナルを受け取って"
+      "title": "ハートのシグナルを受け取って",
+      "katamari": [
+        {
+          "form": "What matters is ＿＿.",
+          "ex": [
+            [
+              "What matters is how you feel.",
+              "大切なのは、あなたがどう感じるか。"
+            ],
+            [
+              "What matters is that you tried.",
+              "大切なのは、やってみたこと。"
+            ],
+            [
+              "What matters is now.",
+              "大切なのは、今。"
+            ],
+            [
+              "What matters is being honest with yourself.",
+              "大切なのは、自分に正直でいること。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nozomu-hou-e",
+      "kind": "own",
+      "image": "/images/cards/nozomu-hou-e.jpg",
+      "text": "自分が望む方に\n意識を向け、\nただ進む。",
+      "en": "Turn your attention to where you want to go,\nand simply move forward.",
+      "meg": "",
+      "tip": [
+        "turn your attention to〜＝〜に意識を向ける。",
+        "move forward＝前に進む。simply＝ただ。"
+      ],
+      "katamari": [
+        {
+          "form": "Turn your attention to ＿＿.",
+          "hint": "to のあとに名詞",
+          "ex": [
+            [
+              "Turn your attention to your breath.",
+              "呼吸に意識を向けて。"
+            ],
+            [
+              "Turn your attention to your feet.",
+              "足の裏に意識を向けて。"
+            ],
+            [
+              "Turn your attention to the sounds around you.",
+              "まわりの音に意識を向けて。"
+            ],
+            [
+              "Turn your attention to what you already have.",
+              "もう持っているものに意識を向けて。"
+            ]
+          ]
+        }
+      ],
+      "talks": [
+        "20201124-9"
+      ]
     },
     {
       "id": "be-kind",
@@ -82,6 +265,68 @@
       "bg": {
         "tone": "kinari"
       },
+      "talks": [
+        "20201020-6",
+        "20201020-10"
+      ],
+      "katamari": [
+        {
+          "form": "＿＿, especially ＿＿.",
+          "ex": [
+            [
+              "Be kind to your body, especially when it's tired.",
+              "体に優しくね。とくに疲れているときは。"
+            ],
+            [
+              "Be gentle with yourself, especially today.",
+              "自分にやさしくね。とくに今日は。"
+            ],
+            [
+              "I love all seasons, especially autumn.",
+              "どの季節も好き。とくに秋。"
+            ],
+            [
+              "Drink water, especially after yoga.",
+              "水を飲んでね。とくにヨガのあとは。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jibun-wo-homete",
+      "kind": "own",
+      "image": "/images/cards/jibun-wo-homete.jpg",
+      "text": "自分で自分を\nほめてあげる",
+      "en": "Give yourself a pat on the back.",
+      "meg": "",
+      "tip": [
+        "a pat on the back＝背中をぽんとたたくこと。「よくやったね」とほめる言い方です。",
+        "praise yourself とも言えます。"
+      ],
+      "katamari": [
+        {
+          "form": "Give yourself ＿＿.",
+          "ex": [
+            [
+              "Give yourself a break.",
+              "ひと休みしてね。"
+            ],
+            [
+              "Give yourself some time.",
+              "自分に時間をあげて。"
+            ],
+            [
+              "Give yourself a hug.",
+              "自分をハグしてあげて。"
+            ],
+            [
+              "Give yourself permission to rest.",
+              "「休んでいいよ」と、自分に許可を出して。"
+            ]
+          ]
+        }
+      ],
       "talks": [
         "20201020-6",
         "20201020-10"
@@ -106,6 +351,69 @@
       },
       "talks": [
         "20201201-8"
+      ],
+      "katamari": [
+        {
+          "form": "The only ＿＿ is ＿＿.",
+          "ex": [
+            [
+              "The only person you can change is yourself.",
+              "変えられるのは、自分だけ。"
+            ],
+            [
+              "The only time we have is now.",
+              "私たちにある時間は、今だけ。"
+            ],
+            [
+              "The only way out is through.",
+              "抜け出す道は、通り抜けることだけ。"
+            ],
+            [
+              "The only thing I need right now is a nap.",
+              "今ほしいのは、昼寝だけ。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subete-wo-plus",
+      "kind": "own",
+      "image": "/images/cards/subete-wo-plus.jpg",
+      "text": "全てをプラスに\n捉える練習。",
+      "en": "Practice seeing everything in a positive light.",
+      "meg": "",
+      "tip": [
+        "in a positive light＝良い面から見る。",
+        "「プラス思考」は英語では positive thinking と言います（plus は使いません）。"
+      ],
+      "katamari": [
+        {
+          "form": "Practice ＿＿ing.",
+          "hint": "動詞に ing",
+          "ex": [
+            [
+              "Practice saying no.",
+              "「ノー」と言う練習。"
+            ],
+            [
+              "Practice breathing slowly.",
+              "ゆっくり呼吸する練習。"
+            ],
+            [
+              "Practice letting go.",
+              "手放す練習。"
+            ],
+            [
+              "Practice being kind to yourself.",
+              "自分に優しくする練習。"
+            ]
+          ]
+        }
+      ],
+      "talks": [
+        "20201201-8",
+        "20201013-9"
       ]
     },
     {
@@ -133,6 +441,67 @@
           "label": "このサイトについて（過程を楽しむことが、ゴール）",
           "href": "/about/"
         }
+      ],
+      "katamari": [
+        {
+          "form": "Enjoy the ＿＿.",
+          "ex": [
+            [
+              "Enjoy the journey.",
+              "道のりを楽しんで。"
+            ],
+            [
+              "Enjoy the process.",
+              "過程を楽しんで。"
+            ],
+            [
+              "Enjoy the moment.",
+              "今この瞬間を楽しんで。"
+            ],
+            [
+              "Enjoy the ride.",
+              "なりゆきを楽しんで。（乗り物に乗っている時間を楽しむ、から）"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jibun-ga-shuyaku",
+      "kind": "own",
+      "image": "/images/cards/jibun-ga-shuyaku.jpg",
+      "text": "自分が主役の人生を生きる。",
+      "en": "Live your life as the main character of your own story.",
+      "meg": "",
+      "tip": [
+        "main character＝主人公・主役。",
+        "of your own＝自分自身の。"
+      ],
+      "katamari": [
+        {
+          "form": "Live your life as ＿＿.",
+          "ex": [
+            [
+              "Live your life as you are.",
+              "ありのままの自分で生きる。"
+            ],
+            [
+              "Live your life as an adventure.",
+              "人生を冒険として生きる。"
+            ],
+            [
+              "Live your life as if every day were a gift.",
+              "毎日が贈り物のように生きる。（as if＝まるで〜のように）"
+            ],
+            [
+              "Live your life as the person you want to be.",
+              "なりたい自分として生きる。"
+            ]
+          ]
+        }
+      ],
+      "talks": [
+        "20200519-8"
       ]
     },
     {
@@ -152,6 +521,67 @@
       "bg": {
         "tone": "mori"
       },
+      "talks": [
+        "20201013-12"
+      ],
+      "katamari": [
+        {
+          "form": "Bring ＿＿ with you.",
+          "ex": [
+            [
+              "Bring a smile with you.",
+              "笑顔を持って行ってね。"
+            ],
+            [
+              "Bring an umbrella with you.",
+              "傘を持って行ってね。"
+            ],
+            [
+              "Bring your curiosity with you.",
+              "好奇心を持って行こう。"
+            ],
+            [
+              "Bring a water bottle to class with you.",
+              "クラスに水筒を持ってきてね。"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nukeru-shunkan",
+      "kind": "own",
+      "image": "/images/cards/nukeru-shunkan.jpg",
+      "text": "向こうに\n抜ける瞬間の\nワクワク。",
+      "en": "The thrill of the moment\nyou break through to the other side.",
+      "meg": "",
+      "tip": [
+        "thrill＝ワクワク、ゾクゾク。",
+        "break through＝突き抜ける。the other side＝向こう側。"
+      ],
+      "katamari": [
+        {
+          "form": "the thrill of ＿＿",
+          "ex": [
+            [
+              "the thrill of a new start",
+              "新しいスタートのワクワク"
+            ],
+            [
+              "the thrill of trying something new",
+              "新しいことに挑戦するワクワク"
+            ],
+            [
+              "the thrill of the first snow",
+              "初雪のワクワク"
+            ],
+            [
+              "the thrill of meeting someone new",
+              "新しい人に出会うワクワク"
+            ]
+          ]
+        }
+      ],
       "talks": [
         "20201013-12"
       ]

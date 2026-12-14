@@ -26,7 +26,30 @@
         "20201208-3",
         "20201013-3"
       ],
-      "posted": "2026-12-14"
+      "posted": "2026-12-14",
+      "katamari": [
+        {
+          "form": "It's not about A, it's about B.",
+          "ex": [
+            [
+              "It's not about winning, it's about enjoying.",
+              "勝つことじゃなくて、楽しむことが大事。"
+            ],
+            [
+              "It's not about being perfect, it's about being yourself.",
+              "完璧であることじゃなくて、自分らしくいること。"
+            ],
+            [
+              "It's not about how much, it's about how you feel.",
+              "どれだけかじゃなくて、どう感じるか。"
+            ],
+            [
+              "It's not about the pose, it's about the breath.",
+              "ポーズじゃなくて、呼吸が大事。"
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "candles",
@@ -50,7 +73,30 @@
         "20200519-14",
         "20200519-15"
       ],
-      "posted": "2026-12-14"
+      "posted": "2026-12-14",
+      "katamari": [
+        {
+          "form": "＿＿ never decreases from being shared.",
+          "ex": [
+            [
+              "Love never decreases from being shared.",
+              "愛は分かち合っても減らない。"
+            ],
+            [
+              "Knowledge never decreases from being shared.",
+              "知識は分かち合っても減らない。"
+            ],
+            [
+              "A smile never decreases from being shared.",
+              "笑顔は分けても減らない。"
+            ],
+            [
+              "Kindness never decreases from being shared.",
+              "優しさは分け合っても減らない。"
+            ]
+          ]
+        }
+      ]
     },
     {
       "id": "listen-to-your-heart",
@@ -74,7 +120,30 @@
         "20201208-10",
         "20201013-11"
       ],
-      "posted": "2026-12-14"
+      "posted": "2026-12-14",
+      "katamari": [
+        {
+          "form": "Listen to ＿＿.",
+          "ex": [
+            [
+              "Listen to your body.",
+              "体の声を聴いて。"
+            ],
+            [
+              "Listen to your breath.",
+              "呼吸に耳を傾けて。"
+            ],
+            [
+              "Listen to the rain.",
+              "雨の音に耳をすませて。"
+            ],
+            [
+              "Listen to what your friends are really saying.",
+              "友だちが本当に言いたいことに耳を傾けて。"
+            ]
+          ]
+        }
+      ]
     }
   ]
 }
