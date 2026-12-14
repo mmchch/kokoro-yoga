@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { dateKey, dateLabel } from '../../lib';
+// 実況・心のヨガ：一覧。src/content/jikkyo/ にファイルを足すだけで増える（新しい順）
+const items = (await getCollection('jikkyo')).sort((a, b) => dateKey(b.data.date) - dateKey(a.data.date));
+---
+<Base title="実況・心のヨガ" description="心の声に従うことで、自分の人生が色とりどりになっていく。その過程を、実況します。">
+  <main class="narrow" style="padding-top:28px;padding-bottom:88px">
+    <Crumbs items={[{ label: '実況・心のヨガ' }]} />
+    <p class="label">実況・心のヨガ</p>
+    <h1 class="hand" style="margin:0 0 20px;font-size:30px;line-height:1.6">実況・心のヨガ</h1>
+    <p class="jk-lead">心の声に従うことで、自分の人生が色とりどりになっていく。<br />その過程を、実況します。</p>
+    {items.map((it) => (
+      <a href={`/jikkyo/${it.id}/`} class="jk-item">
+        <span class="label" style="display:block;margin:0 0 4px">{dateLabel(it.data.date)}</span>
+        <span class="hand" style="display:block;font-size:22px;line-height:1.5;margin:0 0 6px">{it.data.title}</span>
+        {it.data.hitokoto[0] && <span class="jk-hl">{it.data.hitokoto[0]}</span>}
+      </a>
+    ))}
+    <p style="margin-top:56px;text-align:center;font-size:15px"><a href="/">お話の一覧へ →</a></p>
+  </main>
+</Base>
+<style>
+  .jk-lead{margin:0 0 32px;color:var(--sub);font-size:15px;line-height:2}
+  .jk-item{display:block;padding:24px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+  .jk-item:hover .hand{text-decoration:underline}
+  .jk-hl{display:block;font-size:15px;line-height:1.8;color:var(--sub)}
+</style>
