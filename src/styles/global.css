@@ -194,3 +194,16 @@ a.dot{text-decoration:none}
 .notice-box{margin:0 0 28px;padding:16px 18px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);font-size:14px;line-height:1.8}
 .notice-box p{margin:0 0 6px}
 .notice-box .nb-title{font-weight:700;font-size:15px}
+
+/* めぐみのスライド（図） */
+.zu{margin:36px 0;padding:20px 22px;background:#fff;border:1px solid var(--line);border-radius:8px;font-size:15px;line-height:1.9}
+.zu .zu-head{margin:0 0 10px;font-size:12px;letter-spacing:.15em;color:var(--mute)}
+.zu .zu-title{margin:0 0 12px;font-family:var(--hand);font-weight:600;font-size:19px;line-height:1.6}
+.zu p{margin:0 0 8px} .zu p:last-child{margin:0}
+.zu ol,.zu ul{margin:0 0 8px;padding-left:1.4em}
+.zu li{margin:0 0 6px}
+.zu .zu-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:0 0 12px}
+.zu .zu-col{padding:12px 14px;border-radius:6px;background:var(--bg)}
+.zu .zu-col h4{margin:0 0 6px;font-size:14px;line-height:1.6}
+.zu .zu-col.yes{background:#F3EBDD} .zu .zu-col.no{background:#ECEBEA}
+.zu .zu-col ul{margin:0;padding-left:1.2em;font-size:14px}
