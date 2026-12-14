@@ -1,0 +1,160 @@
+{
+  "_memo": "出番待ちのカード（メグさんが確認ずみのものだけ入れる）。毎朝6時ごろ、quote と own を1枚ずつ cards.json に移して公開する。書き方は cards.json と同じ。own は image に /images/cards/〜.jpg、text に画像の中の言葉",
+  "queue": [
+    {
+      "id": "quieter",
+      "kind": "quote",
+      "en": "The quieter you become,\nthe more you are able to hear.",
+      "by": "Rumi",
+      "byNote": "ルーミー（13世紀ペルシャの詩人）",
+      "ja": "静かになればなるほど、\nもっと聞こえるようになる。",
+      "jaBy": "めぐみ訳",
+      "meg": "",
+      "tip": [
+        "the 比較級〜, the 比較級… ＝「〜すればするほど、…」。the more, the better（多ければ多いほどいい）も同じ形。",
+        "be able to ＝ can と同じ「〜できる」。"
+      ],
+      "note": "ルーミーの言葉として広く知られていますが、ルーミーの詩の中の原文は確認できませんでした。",
+      "bg": {
+        "tone": "sora"
+      },
+      "talks": [
+        "20200519-10"
+      ]
+    },
+    {
+      "id": "listen-to-the-wind",
+      "kind": "quote",
+      "en": "Listen to the wind, it talks.\nListen to the silence, it speaks.\nListen to your heart, it knows.",
+      "by": "Native American proverb",
+      "byNote": "ネイティブアメリカンのことわざ",
+      "ja": "風に耳を傾けて。風は語りかけてくる。\n沈黙に耳を傾けて。沈黙は話しかけてくる。\nハートに耳を傾けて。ハートは知っている。",
+      "jaBy": "",
+      "meg": "",
+      "tip": [
+        "talk と speak はどちらも「話す」。talk はおしゃべり、speak は声に出して伝える感じ。",
+        "it knows ＝「（答えを）知っている」。何を知っているかは言わないのが味わい。"
+      ],
+      "note": "ネイティブアメリカンのことわざとして広く知られていますが、どの部族の言葉か、出どころは確認できませんでした。",
+      "bg": {
+        "tone": "mori"
+      },
+      "talks": [
+        "20201020-7"
+      ]
+    },
+    {
+      "id": "soul-directs",
+      "kind": "quote",
+      "en": "What matters is how quickly\nyou do what your soul directs.",
+      "by": "Rumi",
+      "byNote": "ルーミー（13世紀ペルシャの詩人）",
+      "ja": "大切なのは、魂が指し示すことを、\nどれだけすぐに行動に移せるか。",
+      "jaBy": "",
+      "meg": "",
+      "tip": [
+        "What matters is 〜 ＝「大切なのは〜」。",
+        "direct ＝ 動詞で「指し示す・方向を示す」（direction＝方向）。"
+      ],
+      "note": "ルーミーの言葉として広く知られていますが、原典は確認できませんでした。",
+      "bg": {
+        "tone": "yuuhi"
+      },
+      "talks": [
+        "20201020-7"
+      ],
+      "title": "ハートのシグナルを受け取って"
+    },
+    {
+      "id": "be-kind",
+      "kind": "quote",
+      "en": "Be kind to everyone,\nespecially yourself.",
+      "by": "",
+      "byNote": "",
+      "ja": "すべての人に優しく。\nとくに、自分自身に。",
+      "jaBy": "",
+      "meg": "",
+      "tip": [
+        "especially ＝「とくに」。大事なものを最後に添えるときに。",
+        "yourself ＝「あなた自身」。self が付くと「自分」に返ってきます。"
+      ],
+      "note": "",
+      "bg": {
+        "tone": "kinari"
+      },
+      "talks": [
+        "20201020-6",
+        "20201020-10"
+      ]
+    },
+    {
+      "id": "only-limits",
+      "kind": "quote",
+      "en": "The only limits you have\nare the limits you believe.",
+      "by": "Wayne Dyer",
+      "byNote": "ウエイン・ダイアー（アメリカの心理学者・作家）",
+      "ja": "自分が信じる制限が、唯一の制限。",
+      "jaBy": "めぐみ訳",
+      "meg": "",
+      "tip": [
+        "the only 〜 ＝「唯一の〜」。",
+        "the limits (that) you believe ＝「あなたが信じている制限」。that が省略されています。"
+      ],
+      "note": "",
+      "bg": {
+        "tone": "tsuchi"
+      },
+      "talks": [
+        "20201201-8"
+      ]
+    },
+    {
+      "id": "journey",
+      "kind": "quote",
+      "en": "The journey is the destination.",
+      "by": "",
+      "byNote": "",
+      "ja": "過程がゴール。",
+      "jaBy": "めぐみ訳",
+      "meg": "",
+      "tip": [
+        "journey ＝ 旅、道のり。trip より長くて、心の旅にも使います。",
+        "destination ＝ 目的地、行き先。"
+      ],
+      "note": "",
+      "bg": {
+        "tone": "sora"
+      },
+      "talks": [
+        "20200519-8"
+      ],
+      "links": [
+        {
+          "label": "このサイトについて（過程を楽しむことが、ゴール）",
+          "href": "/about/"
+        }
+      ]
+    },
+    {
+      "id": "joy-is-portable",
+      "kind": "quote",
+      "en": "Joy is portable.\nBring it with you.",
+      "by": "",
+      "byNote": "",
+      "ja": "喜びは持ち運びできるから、持ち歩こう〜♪",
+      "jaBy": "めぐみ訳",
+      "meg": "",
+      "tip": [
+        "portable ＝ 持ち運べる（port＝運ぶ。airport、passport も仲間）。",
+        "bring it with you ＝「一緒に持っていって」。"
+      ],
+      "note": "",
+      "bg": {
+        "tone": "mori"
+      },
+      "talks": [
+        "20201013-12"
+      ]
+    }
+  ]
+}
