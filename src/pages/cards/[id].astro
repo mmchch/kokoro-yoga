@@ -24,6 +24,8 @@ const br = (s: string) => s.split('\n');
     <div class="cp-card"><QuoteCard card={card} /></div>
     {card.byNote && <p class="cp-bynote">{card.byNote}</p>}
 
+    {card.title && <p class="cp-title hand">{card.title}</p>}
+    {card.kind === 'own' && card.text && <section class="cp-ja"><p class="hand">{br(card.text).map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>{card.en && <p class="cp-en" lang="en">{br(card.en).map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>}</section>}
     {ja && <section class="cp-ja">
       <p class="hand">{br(ja).map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>
       {card.jaBy && <p class="cp-jaby">（{card.jaBy}）</p>}
@@ -47,10 +49,10 @@ const br = (s: string) => s.split('\n');
       <aside class="note"><strong style="font-size:13px;color:var(--accent)">補足</strong><br />{card.note}</aside>
     )}
 
-    {rel.length > 0 && (
+    {(rel.length > 0 || card.links?.length > 0) && (
       <section class="cp-rel">
         <p class="cp-h">このことばと響きあうお話</p>
-        <ul>{rel.map((t: any) => <li><a href={`/talk/${t.id}/`}>{dateLabel(t.data.class ?? t.data.date)}「{t.data.title}」</a></li>)}</ul>
+        <ul>{rel.map((t: any) => <li><a href={`/talk/${t.id}/`}>{dateLabel(t.data.class ?? t.data.date)}「{t.data.title}」</a></li>)}{(card.links ?? []).map((l: any) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
       </section>
     )}
 
@@ -66,6 +68,8 @@ const br = (s: string) => s.split('\n');
   .cp-bynote{max-width:480px;margin:10px auto 0;text-align:right;font-size:13px;color:var(--mute)}
   .cp-ja{margin:44px 0 36px;text-align:center}
   .cp-ja .hand{margin:0;font-size:21px;line-height:1.9;word-break:auto-phrase;text-wrap:pretty}
+  .cp-title{margin:36px 0 -20px;text-align:center;font-size:15px;color:var(--accent);letter-spacing:.1em}
+  .cp-en{margin:14px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:21px;line-height:1.5;color:var(--sub)}
   .cp-jaby{margin:6px 0 0;font-size:13px;color:var(--mute)}
   .cp-h{margin:0 0 6px;font-size:13px;letter-spacing:.15em;color:var(--accent);font-weight:700}
   .cp-meg{margin:0 0 28px;padding:18px 22px;background:var(--bg2);border-radius:6px;font-size:15px;line-height:1.9}
