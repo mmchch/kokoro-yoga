@@ -229,6 +229,88 @@
         "20201013-11"
       ],
       "posted": "2026-12-16"
+    },
+    {
+      "id": "listen-to-the-wind",
+      "kind": "quote",
+      "en": "Listen to the wind, it talks.\nListen to the silence, it speaks.\nListen to your heart, it knows.",
+      "by": "Native American proverb",
+      "byNote": "ネイティブアメリカンのことわざ",
+      "ja": "風に耳を傾けて。風は語りかけてくる。\n沈黙に耳を傾けて。沈黙は話しかけてくる。\nハートに耳を傾けて。ハートは知っている。",
+      "jaBy": "",
+      "meg": "",
+      "tip": [
+        "talk と speak はどちらも「話す」。talk はおしゃべり、speak は声に出して伝える感じ。",
+        "it knows ＝「（答えを）知っている」。何を知っているかは言わないのが味わい。"
+      ],
+      "note": "ネイティブアメリカンのことわざとして広く知られていますが、どの部族の言葉か、出どころは確認できませんでした。",
+      "bg": {
+        "tone": "mori"
+      },
+      "talks": [
+        "20201020-7"
+      ],
+      "katamari": [
+        {
+          "form": "Listen to ＿＿, it ＿＿s.",
+          "ex": [
+            [
+              "Listen to your body, it knows.",
+              "体の声を聴いて。体は知っている。"
+            ],
+            [
+              "Listen to the river, it sings.",
+              "川に耳を傾けて。川は歌っている。"
+            ],
+            [
+              "Listen to the birds, they're calling.",
+              "鳥の声を聴いて。呼びかけている。"
+            ],
+            [
+              "Listen to your tired legs, they need a rest.",
+              "疲れた脚の声を聴いて。休みたがっている。"
+            ]
+          ]
+        }
+      ],
+      "posted": "2026-12-16"
+    },
+    {
+      "id": "kono-kankaku",
+      "kind": "own",
+      "image": "/images/cards/kono-kankaku.jpg",
+      "text": "この感覚が、\nどこに自分を連れて行こうとも、\n安心してついて行く。",
+      "en": "Wherever this feeling takes me,\nI follow it with peace of mind.",
+      "meg": "",
+      "tip": [
+        "wherever＝どこへ〜しようとも。take 人 to〜＝人を〜へ連れて行く。",
+        "peace of mind＝安心。"
+      ],
+      "katamari": [
+        {
+          "form": "Wherever ＿＿, ＿＿.",
+          "ex": [
+            [
+              "Wherever you go, I'm with you.",
+              "どこへ行っても、私はあなたと一緒。"
+            ],
+            [
+              "Wherever you are, take a deep breath.",
+              "どこにいても、深呼吸してみて。"
+            ],
+            [
+              "Wherever life takes me, I'll be okay.",
+              "人生がどこへ連れて行こうとも、私は大丈夫。"
+            ],
+            [
+              "Wherever you sit, you can meditate.",
+              "どこに座っていても、瞑想はできる。"
+            ]
+          ]
+        }
+      ],
+      "talks": [],
+      "posted": "2026-12-16"
     }
   ]
 }
