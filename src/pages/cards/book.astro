@@ -28,7 +28,7 @@ const br = (s: string) => s.split('\n');
                   <div>
                     <p class="hand bk-ja">{br(c.text ?? '').map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>
                     {c.en && <p class="bk-en" lang="en">{br(c.en).map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>}
-                    {c.meg && <p class="bk-meg">{c.meg}</p>}
+                    
                     <a class="bk-more" href={`/cards/${c.id}/`}>English TIP と例文を読む →</a>
                   </div>
                 </div>
