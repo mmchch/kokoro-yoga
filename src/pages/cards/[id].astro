@@ -33,8 +33,13 @@ const br = (s: string) => s.split('\n');
 
     {card.meg && (
       <section class="cp-meg">
-        <p class="cp-h">めぐみの一言</p>
-        <p>{br(card.meg).map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>
+        <p class="cp-meg-h"><img src="/lotus.png" alt="" width="22" height="22" />めぐみのひと言</p>
+        {card.meg.split('\n\n').map((para: string) => {
+          const kata = /^\[\[(.*)\]\]$/s.exec(para);
+          const t = kata ? kata[1] : para;
+          return <p class={kata ? 'kata hand' : ''}>{br(t).map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>;
+        })}
+        <p class="cp-meg-sign hand">― めぐみ</p>
       </section>
     )}
 
@@ -80,8 +85,12 @@ const br = (s: string) => s.split('\n');
   .cp-en{margin:14px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:21px;line-height:1.5;color:var(--sub)}
   .cp-jaby{margin:6px 0 0;font-size:13px;color:var(--mute)}
   .cp-h{margin:0 0 6px;font-size:13px;letter-spacing:.15em;color:var(--accent);font-weight:700}
-  .cp-meg{margin:0 0 28px;padding:18px 22px;background:var(--bg2);border-radius:6px;font-size:15px;line-height:1.9}
-  .cp-meg p:last-child{margin:0}
+  .cp-meg{position:relative;margin:8px 0 32px;padding:26px 26px 20px 30px;background:#FFFDF8;border:1px solid var(--line);border-left:4px solid #D9B89C;border-radius:4px;box-shadow:0 2px 10px rgba(110,90,70,.08);font-size:15px;line-height:2;color:var(--ink);text-align:left}
+  .cp-meg p{margin:0 0 16px;word-break:auto-phrase;text-wrap:pretty}
+  .cp-meg-h{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.15em;color:var(--accent);font-weight:700}
+  .cp-meg-h img{width:22px;height:22px;border-radius:50%}
+  .cp-meg .kata{margin:28px 0 20px;font-size:18px;color:var(--accent-dark)}
+  .cp-meg-sign{margin:0 !important;text-align:right;font-size:15px;color:var(--sub)}
   .kt{margin-top:14px;padding-top:12px;border-top:1px dashed #D9CDBE}
   .kt-h{margin:0 0 4px !important;font-size:12px;letter-spacing:.15em;color:var(--accent);font-weight:700}
   .kt-form{margin:0 !important;font-size:16px;font-weight:700;color:var(--ink)}
