@@ -19,7 +19,7 @@ const when = (t: any) => dateLabel(t.data.class ?? t.data.date);
     <p class="label">テーマで読む</p>
     <h1 class="hand" style="margin:0 0 8px;font-size:30px;line-height:1.6">{theme.title}</h1>
     {theme.sub && <p class="th-sub">{theme.sub}</p>}
-    {theme.lead && <p class="th-lead">{theme.lead}</p>}
+    {theme.lead && <p class="hand th-lead">{theme.lead}</p>}
     {theme.groups.map((g: any) => (
       <section class="th-group">
         <h2 class="th-h">{g.title}</h2>
@@ -69,7 +69,7 @@ const when = (t: any) => dateLabel(t.data.class ?? t.data.date);
 </Base>
 <style>
   .th-sub{margin:0 0 20px;color:var(--accent);font-size:15px}
-  .th-lead{margin:0 0 24px;color:var(--sub);font-size:15px;line-height:2}
+  .th-lead{margin:8px 0 32px;padding:20px 22px;background:var(--bg2);border-left:3px solid var(--accent);border-radius:6px;color:var(--ink);font-size:18px;line-height:2}
   .th-group{margin-top:48px}
   .th-h{margin:0 0 8px;font-size:13px;letter-spacing:.15em;color:var(--accent);font-weight:700}
   .th-item{display:block;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
