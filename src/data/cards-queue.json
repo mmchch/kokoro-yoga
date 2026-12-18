@@ -477,7 +477,9 @@
           ]
         }
       ],
-      "talks": [],
+      "talks": [
+        "20201013-9"
+      ],
       "src": "IMG_3435.jpg"
     },
     {
@@ -1153,6 +1155,82 @@
       ],
       "talks": [],
       "src": "msimg-1.001.jpeg"
+    },
+    {
+      "id": "yakuwari",
+      "kind": "own",
+      "image": "/images/cards/yakuwari.jpg",
+      "text": "この目線を得られるよう、\nその役割をしてくれて\nありがとう。",
+      "en": "Thank you for playing that role,\nso that I could see\nfrom this point of view.",
+      "meg": "",
+      "tip": [
+        "play a role＝役を演じる、役割を果たす。",
+        "so that I could〜＝〜できるように。"
+      ],
+      "katamari": [
+        {
+          "form": "Thank you for ＿＿ing.",
+          "hint": "for のあとは動詞に ing",
+          "ex": [
+            [
+              "Thank you for listening.",
+              "聴いてくれてありがとう。"
+            ],
+            [
+              "Thank you for being here.",
+              "ここにいてくれてありがとう。"
+            ],
+            [
+              "Thank you for waiting.",
+              "待っていてくれてありがとう。"
+            ],
+            [
+              "Thank you for teaching me.",
+              "教えてくれてありがとう。"
+            ]
+          ]
+        }
+      ],
+      "talks": [],
+      "src": "IMG_3593.jpg"
+    },
+    {
+      "id": "saigo-no-hikari",
+      "kind": "own",
+      "image": "/images/cards/saigo-no-hikari.jpg",
+      "text": "最後の光、\n源へ還る旅に\n愛を送り。\nありがとう。",
+      "en": "The last light.\nSending love\nfor the journey back to the source.\nThank you.",
+      "meg": "",
+      "tip": [
+        "source＝源、みなもと。",
+        "send love＝愛を送る（Sending love. は手紙やメッセージの結びにも）。"
+      ],
+      "katamari": [
+        {
+          "form": "Sending ＿＿.",
+          "hint": "メッセージの結びに使える形",
+          "ex": [
+            [
+              "Sending love.",
+              "愛を送ります。"
+            ],
+            [
+              "Sending hugs.",
+              "ハグを送るね。"
+            ],
+            [
+              "Sending you strength.",
+              "あなたに力を送ります。"
+            ],
+            [
+              "Sending good vibes your way.",
+              "いい気を送るね。"
+            ]
+          ]
+        }
+      ],
+      "talks": [],
+      "src": "IMG_3659.jpg"
     }
   ]
 }
