@@ -235,6 +235,11 @@
           "label": "このサイトについて（めぐみ博物館）",
           "href": "https://kurashi-museum.eigokb.workers.dev/about/",
           "note": "自分を主役にして愛でてみると、客観的に見えてきて、もっと知ることができ、もっと好きになれるからです。"
+        },
+        {
+          "label": "自分を愛でようキャンペーン（めぐみ博物館のエッセイ）",
+          "href": "https://kurashi-museum.eigokb.workers.dev/stories/mederu-1216/",
+          "note": "この世でたった1人のワタシだもの、私自身が心から愛でないでどうする⁉️"
         }
       ],
       "videos": []
