@@ -1,5 +1,5 @@
 {
-  "_memo": "テーマで読む：あちこちのお話に出てくるテーマを1ページにまとめる。テーマを足すときは themes に1つ足すだけ。talks はお話のファイル名（一言は自動で出る）",
+  "_memo": "テーマで読む：あちこちのお話に出てくるテーマを1ページにまとめる。テーマを足すときは themes に1つ足すだけ。talks はお話のファイル名（一言は自動で出る）。talks にはお話のid のほか、{when,kind,label,href,note} で博物館などの記事も入れられる",
   "themes": [
     {
       "id": "kizuku",
@@ -31,6 +31,13 @@
         {
           "title": "気づいていること",
           "talks": [
+            {
+              "when": "2026/12/17",
+              "kind": "めぐみ博物館",
+              "label": "思考や自我から自由になり、日常を生きる",
+              "href": "https://kurashi-museum.eigokb.workers.dev/kininaru/note-1217-douga/",
+              "note": "頑張って自分を変えるのではなく、自分を縛っているものに気づき、それらをまるっと抱きしめ、全ての経験を愉しむ。"
+            },
             "20200519-1",
             "20201013-2",
             "20201201-5",
@@ -40,11 +47,6 @@
         }
       ],
       "museum": [
-        {
-          "label": "思考や自我から自由になり、日常を生きる（めぐみ博物館）",
-          "href": "https://kurashi-museum.eigokb.workers.dev/kininaru/note-1217-douga/",
-          "note": "頑張って自分を変えるのではなく、自分を縛っているものに気づき、それらをまるっと抱きしめ、全ての経験を愉しむ。"
-        },
         {
           "label": "このサイトについて（めぐみ博物館）",
           "href": "https://kurashi-museum.eigokb.workers.dev/about/",
