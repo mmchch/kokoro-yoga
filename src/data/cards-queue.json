@@ -1231,6 +1231,44 @@
       ],
       "talks": [],
       "src": "IMG_3659.jpg"
+    },
+    {
+      "id": "be-real",
+      "kind": "own",
+      "image": "/images/cards/be-real.jpg",
+      "text": "ほんとうの自分で。",
+      "en": "Be real.",
+      "meg": "",
+      "tip": [
+        "real＝本物の、うそのない、ありのままの。",
+        "Be＋形容詞で「〜でいて」。命令形でもやわらかい呼びかけになります。"
+      ],
+      "katamari": [
+        {
+          "form": "Be ＿＿.",
+          "hint": "Be のあとに様子を表す言葉",
+          "ex": [
+            [
+              "Be gentle with yourself.",
+              "自分にやさしくね。"
+            ],
+            [
+              "Be present.",
+              "今ここにいて。"
+            ],
+            [
+              "Be patient.",
+              "あせらないで。"
+            ],
+            [
+              "Be true to yourself.",
+              "自分に正直に。"
+            ]
+          ]
+        }
+      ],
+      "talks": [],
+      "src": "IMG_4774.jpg"
     }
   ]
 }
