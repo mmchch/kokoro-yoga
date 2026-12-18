@@ -2,9 +2,12 @@
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
 import QuoteCard from '../../components/QuoteCard.astro';
+import PhotoBook from '../../components/PhotoBook.astro';
 import data from '../../data/cards.json';
 // ことばのお守りカードの一覧。カードを押すと、訳・一言・英語のヒントのページへ。増やすときは src/data/cards.json に足すだけ（新しいものが上）
-const cards = [...data.cards].reverse(); // 新しく出たものが上
+// めぐみの写真カード（own）は本の形でだけ見せる。下の一覧は人の言葉（quote）だけ
+const cards = [...data.cards].filter((c: any) => c.kind !== 'own').reverse(); // 新しく出たものが上
+const hasOwn = data.cards.some((c: any) => c.kind === 'own');
 ---
 <Base title={data.title} description="心がほぐれることばを、お守りのようなカードにしました。英語のことばには日本語の訳と英語のヒントつき。">
   <main class="wrap" style="padding-top:28px;padding-bottom:88px;max-width:980px">
@@ -12,7 +15,13 @@ const cards = [...data.cards].reverse(); // 新しく出たものが上
     <p class="label">{data.title}</p>
     <h1 class="hand" style="margin:0 0 20px;font-size:30px;line-height:1.6">{data.title}</h1>
     <p class="cd-lead">{data.lead.split('\n').map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>
-    {data.cards.some((c: any) => c.kind === 'own') && <p class="cd-book"><a href="/cards/book/">めぐみの写真とことばを、本のようにめくって見る →</a></p>}
+    {hasOwn && (
+      <section class="cd-sec">
+        <h2 class="cd-h">めぐみの写真とことば</h2>
+        <PhotoBook />
+      </section>
+    )}
+    <h2 class="cd-h">心に響く英語のことば</h2>
     <div class="cd-grid">
       {cards.map((c) => (
         <a href={`/cards/${c.id}/`} class="cd-item">
@@ -26,7 +35,8 @@ const cards = [...data.cards].reverse(); // 新しく出たものが上
 </Base>
 <style>
   .cd-lead{margin:0 0 40px;color:var(--sub);font-size:15px;line-height:2}
-  .cd-book{margin:-20px 0 36px;font-size:15px}
+  .cd-sec{margin:0 0 64px}
+  .cd-h{margin:0 0 20px;font-size:13px;letter-spacing:.15em;color:var(--accent);font-weight:700}
   .cd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:36px 28px}
   .cd-item{display:block;color:var(--ink);text-decoration:none}
   .cd-item:hover .cd-ja{color:var(--accent)}
