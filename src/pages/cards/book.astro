@@ -1,84 +1,15 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Crumbs from '../../components/Crumbs.astro';
+import PhotoBook from '../../components/PhotoBook.astro';
 import data from '../../data/cards.json';
-// めぐみの言葉（写真カード）を、本をめくるように見るページ。
-// 写真 → ことば の見開き。カードが公開される（cards.json に入る）と自動でページが増える
+// めぐみの写真とことばを、本をめくるように見るページ（/cards/ にも同じ本がある）
 const own = (data.cards as any[]).filter((c) => c.kind === 'own');
-const br = (s: string) => s.split('\n');
 ---
 <Base title="めくる・めぐみの言葉" description="めぐみの写真とことばを、本をめくるようにどうぞ。" image={own[0]?.image}>
   <main class="wrap" style="padding-top:28px;padding-bottom:72px;max-width:1000px">
     <Crumbs items={[{ label: data.title, href: '/cards/' }, { label: 'めくる' }]} />
-    {own.length === 0 ? (
-      <p style="text-align:center;color:var(--sub)">まもなく、ここに本ができます。</p>
-    ) : (
-      <>
-        <div class="bk-stage">
-          <div id="book" class="bk">
-            <div class="bk-page bk-cover" data-density="hard">
-              <img src="/lotus.png" alt="" width="96" height="96" />
-              <p class="hand bk-cover-t">めぐみの言葉</p>
-              <p class="bk-cover-s">写真とことばの小さな本</p>
-            </div>
-            {own.map((c) => (
-              <>
-                <div class="bk-page bk-photo"><img src={c.image} alt={c.text?.replace(/\n/g, '')} loading="lazy" /></div>
-                <div class="bk-page bk-words">
-                  <div>
-                    <p class="hand bk-ja">{br(c.text ?? '').map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>
-                    {c.en && <p class="bk-en" lang="en">{br(c.en).map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>}
-                    
-                    <a class="bk-more" href={`/cards/${c.id}/`}>English TIP と例文を読む →</a>
-                  </div>
-                </div>
-              </>
-            ))}
-            <div class="bk-page bk-cover" data-density="hard"><p class="hand bk-cover-s">つづく</p></div>
-          </div>
-        </div>
-        <p class="bk-hint">ページの端をつまむか、押してめくってください</p>
-        <div class="bk-ctrl">
-          <button id="bk-prev" type="button">← 前へ</button>
-          <button id="bk-next" type="button">次へ →</button>
-        </div>
-      </>
-    )}
-    <p style="margin-top:40px;text-align:center;font-size:15px"><a href="/cards/">カードの一覧へ →</a></p>
+    <PhotoBook />
+    <p style="margin-top:40px;text-align:center;font-size:15px"><a href="/cards/">ことばのお守りカードへ →</a></p>
   </main>
 </Base>
-<script>
-  import { PageFlip } from 'page-flip';
-  const el = document.getElementById('book');
-  if (el) {
-    const book = new PageFlip(el, {
-      width: 460, height: 460, size: 'stretch',
-      minWidth: 260, maxWidth: 520, minHeight: 260, maxHeight: 520,
-      showCover: true, usePortrait: true, mobileScrollSupport: true,
-      maxShadowOpacity: 0.35, flippingTime: 900,
-    });
-    book.loadFromHTML(el.querySelectorAll('.bk-page'));
-    document.getElementById('bk-prev')?.addEventListener('click', () => book.flipPrev());
-    document.getElementById('bk-next')?.addEventListener('click', () => book.flipNext());
-    document.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') book.flipNext(); if (e.key === 'ArrowLeft') book.flipPrev(); });
-  }
-</script>
-<style>
-  .bk-stage{display:flex;justify-content:center;margin:8px 0 0}
-  .bk{margin:0 auto}
-  .bk-page{background:#FBF8F2;overflow:hidden;box-shadow:inset 0 0 30px rgba(120,100,80,.12)}
-  .bk-cover{background:linear-gradient(160deg,#EFE6D6,#E2D2BA);display:flex !important;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-  .bk-cover img{width:96px;height:96px;border-radius:50%;margin:0 auto 16px}
-  .bk-cover-t{margin:0;font-size:28px;color:var(--ink)}
-  .bk-cover-s{margin:8px 0 0;font-size:14px;color:var(--sub);letter-spacing:.1em}
-  .bk-plain{display:flex !important;align-items:center;justify-content:center}
-  .bk-hint{margin:14px 0 0;font-size:13px;color:var(--mute);text-align:center}
-  .bk-photo img{width:100%;height:100%;object-fit:contain;background:#FBF8F2}
-  .bk-words{display:flex !important;align-items:center;justify-content:center;padding:10%;text-align:center}
-  .bk-ja{margin:0;font-size:clamp(17px,2.4vw,22px);line-height:1.9;color:var(--ink)}
-  .bk-en{margin:18px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(15px,2vw,19px);line-height:1.5;color:var(--sub)}
-  .bk-meg{margin:18px 0 0;font-size:13px;line-height:1.8;color:var(--sub)}
-  .bk-more{display:inline-block;margin-top:22px;font-size:12px;color:var(--mute)}
-  .bk-ctrl{display:flex;justify-content:center;gap:16px;margin-top:20px}
-  .bk-ctrl button{padding:8px 20px;border:1px solid #CFC5B8;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
-</style>
