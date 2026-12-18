@@ -398,6 +398,92 @@
         "20201124-9"
       ],
       "posted": "2026-12-17"
+    },
+    {
+      "id": "be-kind",
+      "kind": "quote",
+      "en": "Be kind to everyone,\nespecially yourself.",
+      "by": "",
+      "byNote": "",
+      "ja": "すべての人に優しく。\nとくに、自分自身に。",
+      "jaBy": "",
+      "meg": "",
+      "tip": [
+        "especially ＝「とくに」。大事なものを最後に添えるときに。",
+        "yourself ＝「あなた自身」。self が付くと「自分」に返ってきます。"
+      ],
+      "note": "",
+      "bg": {
+        "tone": "kinari"
+      },
+      "talks": [
+        "20201020-6",
+        "20201020-10"
+      ],
+      "katamari": [
+        {
+          "form": "＿＿, especially ＿＿.",
+          "ex": [
+            [
+              "Be kind to your body, especially when it's tired.",
+              "体に優しくね。とくに疲れているときは。"
+            ],
+            [
+              "Be gentle with yourself, especially today.",
+              "自分にやさしくね。とくに今日は。"
+            ],
+            [
+              "I love all seasons, especially autumn.",
+              "どの季節も好き。とくに秋。"
+            ],
+            [
+              "Drink water, especially after yoga.",
+              "水を飲んでね。とくにヨガのあとは。"
+            ]
+          ]
+        }
+      ],
+      "posted": "2026-12-18"
+    },
+    {
+      "id": "jibun-wo-homete",
+      "kind": "own",
+      "image": "/images/cards/jibun-wo-homete.jpg",
+      "text": "自分で自分を\nほめてあげる",
+      "en": "Give yourself a pat on the back.",
+      "meg": "",
+      "tip": [
+        "a pat on the back＝背中をぽんとたたくこと。「よくやったね」とほめる言い方です。",
+        "praise yourself とも言えます。"
+      ],
+      "katamari": [
+        {
+          "form": "Give yourself ＿＿.",
+          "ex": [
+            [
+              "Give yourself a break.",
+              "ひと休みしてね。"
+            ],
+            [
+              "Give yourself some time.",
+              "自分に時間をあげて。"
+            ],
+            [
+              "Give yourself a hug.",
+              "自分をハグしてあげて。"
+            ],
+            [
+              "Give yourself permission to rest.",
+              "「休んでいいよ」と、自分に許可を出して。"
+            ]
+          ]
+        }
+      ],
+      "talks": [
+        "20201020-6",
+        "20201020-10"
+      ],
+      "posted": "2026-12-18"
     }
   ]
 }
