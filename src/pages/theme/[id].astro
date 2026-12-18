@@ -1,0 +1,76 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { dateLabel } from '../../lib';
+import data from '../../data/themes.json';
+// テーマのページ：お話（一言つき）・博物館の記事・おすすめの動画をまとめる
+export async function getStaticPaths() {
+  return data.themes.map((t) => ({ params: { id: t.id }, props: { theme: t } }));
+}
+const { theme } = Astro.props as { theme: any };
+const talks = await getCollection('talks');
+const byId = new Map(talks.map((t) => [t.id, t]));
+const when = (t: any) => dateLabel(t.data.class ?? t.data.date);
+---
+<Base title={theme.title} description={`${theme.title}：${theme.sub ?? ''}。このテーマにつながるお話をまとめました。`}>
+  <main class="narrow" style="padding-top:28px;padding-bottom:88px">
+    <Crumbs items={[{ label: 'テーマで読む', href: '/theme/' }, { label: theme.title }]} />
+    <p class="label">テーマで読む</p>
+    <h1 class="hand" style="margin:0 0 8px;font-size:30px;line-height:1.6">{theme.title}</h1>
+    {theme.sub && <p class="th-sub">{theme.sub}</p>}
+    {theme.lead && <p class="th-lead">{theme.lead}</p>}
+    {theme.groups.map((g: any) => (
+      <section class="th-group">
+        <h2 class="th-h">{g.title}</h2>
+        {g.talks.map((id: string) => {
+          const t = byId.get(id);
+          if (!t) return null;
+          return (
+            <a class="th-item" href={`/talk/${t.id}/`}>
+              <span class="th-when">{when(t)}のお話</span>
+              <span class="hand th-title">{t.data.title}</span>
+              {t.data.hitokoto[0] && <span class="th-hito">{t.data.hitokoto[0]}</span>}
+            </a>
+          );
+        })}
+      </section>
+    ))}
+    {theme.museum?.length > 0 && (
+      <section class="th-group">
+        <h2 class="th-h">めぐみ博物館から</h2>
+        {theme.museum.map((m: any) => (
+          <a class="th-item" href={m.href}>
+            <span class="hand th-title">{m.label}</span>
+            {m.note && <span class="th-hito">{m.note}</span>}
+          </a>
+        ))}
+      </section>
+    )}
+    {theme.videos?.length > 0 && (
+      <section class="th-group">
+        <h2 class="th-h">おすすめの動画</h2>
+        <ul class="th-videos">
+          {theme.videos.map((v: any) => (
+            <li><a href={v.href} target="_blank" rel="noopener">{v.title}</a>{v.by && <span class="th-by">（{v.by}）</span>}</li>
+          ))}
+        </ul>
+      </section>
+    )}
+    <p style="margin-top:56px;text-align:center;font-size:15px"><a href="/theme/">テーマの一覧へ →</a></p>
+  </main>
+</Base>
+<style>
+  .th-sub{margin:0 0 20px;color:var(--accent);font-size:15px}
+  .th-lead{margin:0 0 24px;color:var(--sub);font-size:15px;line-height:2}
+  .th-group{margin-top:48px}
+  .th-h{margin:0 0 8px;font-size:13px;letter-spacing:.15em;color:var(--accent);font-weight:700}
+  .th-item{display:block;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+  .th-when{display:block;font-size:12px;color:var(--mute)}
+  .th-title{display:block;font-size:20px;line-height:1.7}
+  .th-hito{display:block;margin-top:6px;font-size:14px;line-height:1.9;color:var(--sub)}
+  .th-item:hover .th-title{color:var(--accent)}
+  .th-videos{margin:12px 0 0;padding-left:1.2em;font-size:15px;line-height:1.9}
+  .th-videos li{margin:0 0 12px}
+  .th-by{color:var(--mute);font-size:13px}
+</style>
