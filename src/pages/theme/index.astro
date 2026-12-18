@@ -4,12 +4,12 @@ import Crumbs from '../../components/Crumbs.astro';
 import data from '../../data/themes.json';
 // テーマで読む：テーマの一覧。テーマは src/data/themes.json に足すだけ
 ---
-<Base title="テーマで読む" description="あちこちのお話に出てくるテーマを、ひとつにまとめて読めるページです。">
+<Base title="テーマで読む" description="講義やエッセイのあちこちに出てくるテーマを、ひとつにまとめました。気になるところから、どうぞ。">
   <main class="narrow" style="padding-top:28px;padding-bottom:88px">
     <Crumbs items={[{ label: 'テーマで読む' }]} />
     <p class="label">テーマで読む</p>
     <h1 class="hand" style="margin:0 0 20px;font-size:30px;line-height:1.6">テーマで読む</h1>
-    <p class="th-lead">あちこちのお話に出てくるテーマを、ひとつにまとめました。</p>
+    <p class="hand th-lead">講義やエッセイのあちこちに出てくるテーマを、ひとつにまとめました。気になるところから、どうぞ。</p>
     {data.themes.map((t) => (
       <a class="th-card" href={`/theme/${t.id}/`}>
         <span class="hand th-card-t">{t.title}</span>
@@ -19,7 +19,7 @@ import data from '../../data/themes.json';
   </main>
 </Base>
 <style>
-  .th-lead{margin:0 0 32px;color:var(--sub);font-size:15px;line-height:2}
+  .th-lead{margin:8px 0 32px;padding:20px 22px;background:var(--bg2);border-left:3px solid var(--accent);border-radius:6px;color:var(--ink);font-size:18px;line-height:2}
   .th-card{display:block;padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
   .th-card-t{display:block;font-size:22px;line-height:1.7}
   .th-card-s{display:block;margin-top:4px;font-size:14px;color:var(--sub)}
