@@ -23,7 +23,14 @@ const when = (t: any) => dateLabel(t.data.class ?? t.data.date);
     {theme.groups.map((g: any) => (
       <section class="th-group">
         <h2 class="th-h">{g.title}</h2>
-        {g.talks.map((id: string) => {
+        {g.talks.map((id: any) => {
+          if (typeof id !== 'string') return (
+            <a class="th-item" href={id.href}>
+              <span class="th-when">{id.when}{id.kind && `・${id.kind}`}</span>
+              <span class="hand th-title">{id.label}</span>
+              {id.note && <span class="th-hito">{id.note}</span>}
+            </a>
+          );
           const t = byId.get(id);
           if (!t) return null;
           return (
