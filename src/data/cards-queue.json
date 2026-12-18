@@ -254,6 +254,905 @@
       "talks": [
         "20201013-12"
       ]
+    },
+    {
+      "id": "ima-suru-sentaku",
+      "kind": "own",
+      "image": "/images/cards/ima-suru-sentaku.jpg",
+      "text": "今する選択が\n明るい未来を作る。",
+      "en": "The choices you make now\ncreate a bright future.",
+      "meg": "",
+      "tip": [
+        "make a choice＝選択をする（do ではなく make）。",
+        "create＝作り出す。"
+      ],
+      "katamari": [
+        {
+          "form": "make a ＿＿",
+          "ex": [
+            [
+              "make a choice",
+              "選ぶ"
+            ],
+            [
+              "make a decision",
+              "決める"
+            ],
+            [
+              "make a wish",
+              "願いごとをする"
+            ],
+            [
+              "make a difference",
+              "違いを生む、役に立つ"
+            ]
+          ],
+          "hint": "make と仲良しの言葉"
+        }
+      ],
+      "talks": [],
+      "src": "IMG_3493.jpg"
+    },
+    {
+      "id": "ano-toki",
+      "kind": "own",
+      "image": "/images/cards/ano-toki.jpg",
+      "text": "あの時があったから、\n今がある。\n全てに感謝。",
+      "en": "Because of those days,\nI am who I am now.\nGrateful for everything.",
+      "meg": "",
+      "tip": [
+        "because of〜＝〜のおかげで（「〜のせいで」にも使います）。",
+        "grateful for〜＝〜に感謝している。"
+      ],
+      "katamari": [
+        {
+          "form": "Grateful for ＿＿.",
+          "ex": [
+            [
+              "Grateful for today.",
+              "今日に感謝。"
+            ],
+            [
+              "Grateful for my body.",
+              "体に感謝。"
+            ],
+            [
+              "Grateful for the little things.",
+              "小さなことに感謝。"
+            ],
+            [
+              "Grateful for every lesson.",
+              "すべての学びに感謝。"
+            ]
+          ]
+        }
+      ],
+      "talks": [],
+      "src": "IMG_2963.jpg"
+    },
+    {
+      "id": "arugamama",
+      "kind": "own",
+      "image": "/images/cards/arugamama.jpg",
+      "text": "自然に\n自由に、\nあるがまま。",
+      "en": "Naturally,\nfreely,\njust as you are.",
+      "meg": "",
+      "tip": [
+        "-ly を付けると「〜に」（natural → naturally、free → freely）。",
+        "just as you are＝ありのままで。"
+      ],
+      "katamari": [
+        {
+          "form": "just as ＿＿ is / are",
+          "ex": [
+            [
+              "You are perfect just as you are.",
+              "そのままのあなたで完璧。"
+            ],
+            [
+              "Come just as you are.",
+              "そのままの姿で来てね。"
+            ],
+            [
+              "I love you just as you are.",
+              "ありのままのあなたが好き。"
+            ],
+            [
+              "Leave it just as it is.",
+              "そのままにしておいて。"
+            ]
+          ],
+          "hint": "「〜のままで」"
+        }
+      ],
+      "talks": [],
+      "src": "IMG_3422.jpg"
+    },
+    {
+      "id": "hajimekara",
+      "kind": "own",
+      "image": "/images/cards/hajimekara.jpg",
+      "text": "自分が\n求めるものは\n初めから\n自分の内に\nあったなんて",
+      "en": "What I was looking for\nwas inside me\nall along.",
+      "meg": "",
+      "tip": [
+        "what I was looking for＝私が探していたもの。",
+        "all along＝初めからずっと。"
+      ],
+      "katamari": [
+        {
+          "form": "＿＿ all along.",
+          "ex": [
+            [
+              "I knew it all along.",
+              "最初からわかってた。"
+            ],
+            [
+              "You had the answer all along.",
+              "答えはずっとあなたが持っていた。"
+            ],
+            [
+              "She was right all along.",
+              "彼女はずっと正しかった。"
+            ],
+            [
+              "It was here all along.",
+              "ずっとここにあった。"
+            ]
+          ]
+        }
+      ],
+      "talks": [],
+      "src": "IMG_3433.jpg"
+    },
+    {
+      "id": "kurayami",
+      "kind": "own",
+      "image": "/images/cards/kurayami.jpg",
+      "text": "暗闇だから\nもっと見えるし、\nもっと聞こえる。",
+      "en": "Because it's dark,\nyou can see more\nand hear more.",
+      "meg": "",
+      "tip": [
+        "because〜＝〜だから。",
+        "more は動詞のあとに置くだけで「もっと〜する」。"
+      ],
+      "katamari": [
+        {
+          "form": "＿＿ more.",
+          "ex": [
+            [
+              "Laugh more.",
+              "もっと笑おう。"
+            ],
+            [
+              "Rest more, worry less.",
+              "もっと休んで、心配は少なく。"
+            ],
+            [
+              "Listen more than you talk.",
+              "話すより、もっと聴こう。"
+            ],
+            [
+              "The more you slow down, the more you notice.",
+              "ゆっくりになるほど、もっと気づく。"
+            ]
+          ],
+          "hint": "動詞のあとに more"
+        }
+      ],
+      "talks": [],
+      "src": "IMG_3434.jpg"
+    },
+    {
+      "id": "ochireba",
+      "kind": "own",
+      "image": "/images/cards/ochireba.jpg",
+      "text": "下へ\n落ちれば\n落ちるほど、\nさらに上へ\n上がれる。",
+      "en": "The lower you fall,\nthe higher you can rise.",
+      "meg": "",
+      "tip": [
+        "the 比較級〜, the 比較級…＝「〜すればするほど、…」（The quieter you become… のカードと同じ形）。",
+        "rise＝上がる、昇る（sunrise＝日の出）。"
+      ],
+      "katamari": [
+        {
+          "form": "The ＿＿er …, the ＿＿er ….",
+          "ex": [
+            [
+              "The deeper the roots, the stronger the tree.",
+              "根が深いほど、木は強い。"
+            ],
+            [
+              "The darker the night, the brighter the stars.",
+              "夜が暗いほど、星は明るい。"
+            ],
+            [
+              "The harder the fall, the higher the bounce.",
+              "強く落ちるほど、高く跳ね返る。"
+            ],
+            [
+              "The longer you wait, the harder it gets.",
+              "待てば待つほど、難しくなる。"
+            ]
+          ]
+        }
+      ],
+      "talks": [],
+      "src": "IMG_3435.jpg"
+    },
+    {
+      "id": "jibun-rashiku",
+      "kind": "own",
+      "image": "/images/cards/jibun-rashiku.jpg",
+      "text": "自分らしくあること\nそれは自分を知ること\n\n大切なこと\nそれは自分を愛すること",
+      "en": "Being yourself\nmeans knowing yourself.\nWhat matters most\nis loving yourself.",
+      "meg": "",
+      "tip": [
+        "being 〜＝〜であること（動詞に ing で「〜すること」）。",
+        "what matters most＝いちばん大切なこと。"
+      ],
+      "katamari": [
+        {
+          "form": "＿＿ing means ＿＿ing.",
+          "ex": [
+            [
+              "Resting means caring for yourself.",
+              "休むことは、自分を大切にすること。"
+            ],
+            [
+              "Listening means slowing down.",
+              "聴くことは、ゆっくりになること。"
+            ],
+            [
+              "Letting go means making space.",
+              "手放すことは、スペースを作ること。"
+            ],
+            [
+              "Breathing deeply means coming back to now.",
+              "深く呼吸することは、今に戻ること。"
+            ]
+          ],
+          "hint": "「〜することは、〜すること」"
+        }
+      ],
+      "talks": [],
+      "src": "IMG_3299.JPG"
+    },
+    {
+      "id": "nekko",
+      "kind": "own",
+      "image": "/images/cards/nekko.jpg",
+      "text": "頼れる根っこを\nしっかりと、\nどこまでも。",
+      "en": "Roots you can rely on,\nfirm and strong,\nreaching on and on.",
+      "meg": "",
+      "tip": [
+        "rely on〜＝〜を頼る、頼りにする。",
+        "on and on＝どこまでも、ずっと。"
+      ],
+      "katamari": [
+        {
+          "form": "rely on ＿＿",
+          "ex": [
+            [
+              "You can rely on me.",
+              "私を頼っていいよ。"
+            ],
+            [
+              "Rely on your breath.",
+              "呼吸を頼りにして。"
+            ],
+            [
+              "Don't rely on luck.",
+              "運に頼らないで。"
+            ],
+            [
+              "I rely on my morning walk.",
+              "朝の散歩が私の支え。"
+            ]
+          ]
+        }
+      ],
+      "talks": [],
+      "src": "IMG_3495.JPG"
+    },
+    {
+      "id": "seigen",
+      "kind": "own",
+      "image": "/images/cards/seigen.jpg",
+      "text": "制限してるのは\n自分ってことを\n知っとこう",
+      "en": "Know that\nthe one limiting you\nis you.",
+      "meg": "",
+      "tip": [
+        "limit＝制限する（名詞も同じ形）。",
+        "the one 〜ing＝〜している人。"
+      ],
+      "katamari": [
+        {
+          "form": "Know that ＿＿.",
+          "ex": [
+            [
+              "Know that you are loved.",
+              "愛されていることを知っていてね。"
+            ],
+            [
+              "Know that it's okay to rest.",
+              "休んでいいって知っておいて。"
+            ],
+            [
+              "Know that you are not alone.",
+              "ひとりじゃないって知っていてね。"
+            ],
+            [
+              "Know that this too shall pass.",
+              "これもいつか過ぎていくと知っておこう。"
+            ]
+          ]
+        }
+      ],
+      "talks": [],
+      "src": "IMG_3530.jpg"
+    },
+    {
+      "id": "kumori",
+      "kind": "own",
+      "image": "/images/cards/kumori.jpg",
+      "text": "くもりでも\nキレイを探して\n気をゆるめ",
+      "en": "Even on a cloudy day,\nlook for something beautiful\nand loosen up.",
+      "meg": "",
+      "tip": [
+        "even on〜＝〜の日でも。",
+        "loosen up＝ゆるめる、リラックスする（#loosenmindyoga の loosen）。"
+      ],
+      "katamari": [
+        {
+          "form": "Even on ＿＿, ＿＿.",
+          "ex": [
+            [
+              "Even on busy days, take a breath.",
+              "忙しい日でも、ひと呼吸。"
+            ],
+            [
+              "Even on rainy days, I walk.",
+              "雨の日でも、私は歩く。"
+            ],
+            [
+              "Even on bad days, something is good.",
+              "いやな日でも、何かいいことはある。"
+            ],
+            [
+              "Even on Mondays, smile.",
+              "月曜日でも、笑顔で。"
+            ]
+          ]
+        }
+      ],
+      "talks": [],
+      "src": "IMG_3531.jpg"
+    },
+    {
+      "id": "yobareteru",
+      "kind": "own",
+      "image": "/images/cards/yobareteru.jpg",
+      "text": "呼ばれてる感覚、\n気づいたら\n立ち止まって",
+      "en": "That feeling of being called—\nwhen you notice it,\nstop for a moment.",
+      "meg": "",
+      "tip": [
+        "being called＝呼ばれていること。",
+        "stop and 〜＝立ち止まって〜する。"
+      ],
+      "katamari": [
+        {
+          "form": "Stop and ＿＿.",
+          "ex": [
+            [
+              "Stop and breathe.",
+              "立ち止まって、呼吸して。"
+            ],
+            [
+              "Stop and smell the roses.",
+              "立ち止まって、バラの香りをかいで（人生をゆっくり味わって）。"
+            ],
+            [
+              "Stop and look around.",
+              "立ち止まって、まわりを見て。"
+            ],
+            [
+              "Stop and listen.",
+              "立ち止まって、耳をすませて。"
+            ]
+          ]
+        }
+      ],
+      "talks": [],
+      "src": "IMG_3515.jpg"
+    },
+    {
+      "id": "hitotsu-ni",
+      "kind": "own",
+      "image": "/images/cards/hitotsu-ni.jpg",
+      "text": "吸い込まれる、\n引っぱられる、\nつながって、\n一つになる瞬間。",
+      "en": "Drawn in,\npulled closer,\nconnected—\nthe moment we become one.",
+      "meg": "",
+      "tip": [
+        "be drawn in＝吸い込まれる、引き込まれる。",
+        "become one＝一つになる。"
+      ],
+      "katamari": [
+        {
+          "form": "the moment ＿＿",
+          "ex": [
+            [
+              "the moment I wake up",
+              "目が覚めた瞬間"
+            ],
+            [
+              "the moment you smile",
+              "あなたが笑った瞬間"
+            ],
+            [
+              "the moment the sun rises",
+              "日が昇る瞬間"
+            ],
+            [
+              "I knew it the moment I saw it.",
+              "見た瞬間にわかった。"
+            ]
+          ],
+          "hint": "「〜する瞬間」"
+        }
+      ],
+      "talks": [],
+      "src": "IMG_3516.jpg"
+    },
+    {
+      "id": "mohou",
+      "kind": "own",
+      "image": "/images/cards/mohou.jpg",
+      "text": "模倣の\n繰り返しで\n世界は良くなる。\nいいことは\n真似て、真似られ、\nそれで良くなるならヨシとする。",
+      "en": "The world gets better\nthrough imitation, again and again.\nCopy good things, and let them be copied.\nIf it makes things better, that's good enough.",
+      "meg": "",
+      "tip": [
+        "copy＝真似る。be copied＝真似される。",
+        "get better＝良くなる。"
+      ],
+      "katamari": [
+        {
+          "form": "get ＿＿er",
+          "ex": [
+            [
+              "It gets easier.",
+              "だんだん楽になる。"
+            ],
+            [
+              "My body is getting stronger.",
+              "体が強くなってきた。"
+            ],
+            [
+              "The days are getting shorter.",
+              "日が短くなってきた。"
+            ],
+            [
+              "Things will get better.",
+              "きっと良くなる。"
+            ]
+          ],
+          "hint": "get＋比較級で「だんだん〜になる」"
+        }
+      ],
+      "talks": [],
+      "src": "IMG_3517.jpg"
+    },
+    {
+      "id": "yasashisa",
+      "kind": "own",
+      "image": "/images/cards/yasashisa.jpg",
+      "text": "優しさは伝染する。\nもらった優しさは、\n次の人へ",
+      "en": "Kindness is contagious.\nPass the kindness you receive\non to the next person.",
+      "meg": "",
+      "tip": [
+        "contagious＝うつる、伝染する（Your smile is contagious. 笑顔がうつる、にも）。",
+        "pass 〜 on＝次へ回す。"
+      ],
+      "katamari": [
+        {
+          "form": "Pass ＿＿ on.",
+          "ex": [
+            [
+              "Pass it on.",
+              "次の人へ回して。"
+            ],
+            [
+              "Pass the smile on.",
+              "笑顔をつないで。"
+            ],
+            [
+              "Pass the good news on.",
+              "よい知らせを伝えて。"
+            ],
+            [
+              "Pass what you learned on to others.",
+              "学んだことを、人に伝えて。"
+            ]
+          ]
+        }
+      ],
+      "talks": [],
+      "src": "IMG_3571.jpg"
+    },
+    {
+      "id": "tachidomari",
+      "kind": "own",
+      "image": "/images/cards/tachidomari.jpg",
+      "text": "立ち止まり、\nまわりの\n良いことに気づいて、\nありがとう。",
+      "en": "Pause,\nnotice the good things around you,\nand say thank you.",
+      "meg": "",
+      "tip": [
+        "notice＝気づく。",
+        "around you＝あなたのまわりの。"
+      ],
+      "katamari": [
+        {
+          "form": "Notice ＿＿.",
+          "ex": [
+            [
+              "Notice your breath.",
+              "呼吸に気づいて。"
+            ],
+            [
+              "Notice how you feel.",
+              "自分がどう感じているかに気づいて。"
+            ],
+            [
+              "Notice the small things.",
+              "小さなことに気づいて。"
+            ],
+            [
+              "Notice when you hold your breath.",
+              "息を止めているときに気づいて。"
+            ]
+          ]
+        }
+      ],
+      "talks": [],
+      "src": "IMG_3579.jpg"
+    },
+    {
+      "id": "uketorikata",
+      "kind": "own",
+      "image": "/images/cards/uketorikata.jpg",
+      "text": "状況は変えれなくても、\n自分の受け取り方は変えれる。",
+      "en": "You may not be able to change the situation,\nbut you can change how you take it.",
+      "meg": "",
+      "tip": [
+        "may not＝〜ないかもしれない。",
+        "how you take it＝それをどう受け取るか。"
+      ],
+      "katamari": [
+        {
+          "form": "how you ＿＿",
+          "ex": [
+            [
+              "It's not what happens, it's how you respond.",
+              "何が起こるかではなく、どう応えるか。"
+            ],
+            [
+              "how you see it",
+              "それをどう見るか"
+            ],
+            [
+              "how you feel about it",
+              "それをどう感じるか"
+            ],
+            [
+              "Change how you look at it.",
+              "見方を変えてみて。"
+            ]
+          ],
+          "hint": "「どう〜するか」"
+        }
+      ],
+      "talks": [],
+      "src": "IMG_3583.JPG"
+    },
+    {
+      "id": "tada-zutto",
+      "kind": "own",
+      "image": "/images/cards/tada-zutto.jpg",
+      "text": "ただ、\nずっとそこで。\nそして、\nこれからも。",
+      "en": "Simply,\nalways there.\nAnd always will be.",
+      "meg": "",
+      "tip": [
+        "always＝いつも、ずっと。",
+        "will be＝これからもそうである。"
+      ],
+      "katamari": [
+        {
+          "form": "＿＿ will always be ＿＿.",
+          "ex": [
+            [
+              "I'll always be here.",
+              "いつでもここにいるよ。"
+            ],
+            [
+              "I'll always be your friend.",
+              "ずっと友だちだよ。"
+            ],
+            [
+              "You'll always be in my heart.",
+              "ずっと心の中にいるよ。"
+            ],
+            [
+              "This place will always be special.",
+              "この場所は、ずっと特別。"
+            ]
+          ]
+        }
+      ],
+      "talks": [],
+      "src": "IMG_3595.jpg"
+    },
+    {
+      "id": "hoko-shusei",
+      "kind": "own",
+      "image": "/images/cards/hoko-shusei.jpg",
+      "text": "つい\n反応しがちな\n自分に気づき\n方向修正。",
+      "en": "Notice when you tend to react,\nand change course.",
+      "meg": "",
+      "tip": [
+        "tend to〜＝〜しがち。",
+        "change course＝方向を変える、軌道修正する。"
+      ],
+      "katamari": [
+        {
+          "form": "tend to ＿＿",
+          "ex": [
+            [
+              "I tend to worry too much.",
+              "心配しすぎてしまいがち。"
+            ],
+            [
+              "We tend to hold our breath.",
+              "私たちは息を止めがち。"
+            ],
+            [
+              "I tend to say yes too quickly.",
+              "すぐ「はい」と言いがち。"
+            ],
+            [
+              "Our shoulders tend to tense up when we're busy.",
+              "忙しいと、肩に力が入りがち。"
+            ]
+          ],
+          "hint": "to のあとに動詞"
+        }
+      ],
+      "talks": [],
+      "src": "IMG_3611.jpg"
+    },
+    {
+      "id": "heart-yuki",
+      "kind": "own",
+      "image": "/images/cards/heart-yuki.jpg",
+      "text": "ハートに\n勇気を持って\nついて行く",
+      "en": "Follow your heart\nwith courage.",
+      "meg": "",
+      "tip": [
+        "follow＝ついて行く、従う。",
+        "with courage＝勇気を持って。"
+      ],
+      "katamari": [
+        {
+          "form": "with ＿＿",
+          "ex": [
+            [
+              "with love",
+              "愛を込めて"
+            ],
+            [
+              "with a smile",
+              "笑顔で"
+            ],
+            [
+              "with care",
+              "ていねいに"
+            ],
+            [
+              "with an open heart",
+              "心を開いて"
+            ]
+          ],
+          "hint": "「〜を持って、〜で」"
+        }
+      ],
+      "talks": [],
+      "src": "IMG_3639.jpg"
+    },
+    {
+      "id": "saku",
+      "kind": "own",
+      "image": "/images/cards/saku.jpg",
+      "text": "最後の最後まで\n自分らしく咲く",
+      "en": "Bloom as yourself,\nright to the very end.",
+      "meg": "",
+      "tip": [
+        "bloom＝咲く。",
+        "right to the very end＝最後の最後まで。"
+      ],
+      "katamari": [
+        {
+          "form": "＿＿ as yourself.",
+          "ex": [
+            [
+              "Live as yourself.",
+              "自分らしく生きる。"
+            ],
+            [
+              "Speak as yourself.",
+              "自分の言葉で話す。"
+            ],
+            [
+              "Dance as yourself.",
+              "自分らしく踊る。"
+            ],
+            [
+              "Show up as yourself.",
+              "ありのままの自分で、その場に出ていく。"
+            ]
+          ],
+          "hint": "「自分らしく〜」"
+        }
+      ],
+      "talks": [],
+      "src": "IMG_3673.jpg"
+    },
+    {
+      "id": "chiisana",
+      "kind": "own",
+      "image": "/images/cards/chiisana.jpg",
+      "text": "小さな幸せを\n拡大してみて、見てみて。",
+      "en": "Zoom in on the little joys,\nand take a good look.",
+      "meg": "",
+      "tip": [
+        "zoom in on〜＝〜を拡大する、〜に焦点を当てる。",
+        "take a look＝見てみる（good が付くと「よく」）。"
+      ],
+      "katamari": [
+        {
+          "form": "Take a ＿＿.",
+          "ex": [
+            [
+              "Take a look.",
+              "見てみて。"
+            ],
+            [
+              "Take a break.",
+              "ひと休みして。"
+            ],
+            [
+              "Take a breath.",
+              "ひと呼吸して。"
+            ],
+            [
+              "Take a walk.",
+              "散歩して。"
+            ]
+          ],
+          "hint": "take と仲良しの言葉"
+        }
+      ],
+      "talks": [],
+      "src": "IMG_4429.jpg"
+    },
+    {
+      "id": "ima-wo-mudani",
+      "kind": "own",
+      "image": "/images/cards/ima-wo-mudani.jpg",
+      "text": "過去や未来に\nとらわれて、\n今を無駄にしないで。",
+      "en": "Don't waste the present,\ncaught up in the past or the future.",
+      "meg": "",
+      "tip": [
+        "be caught up in〜＝〜にとらわれる。",
+        "waste＝無駄にする。"
+      ],
+      "katamari": [
+        {
+          "form": "Don't waste ＿＿.",
+          "ex": [
+            [
+              "Don't waste your energy on worry.",
+              "心配にエネルギーを使わないで。"
+            ],
+            [
+              "Don't waste food.",
+              "食べ物を無駄にしないで。"
+            ],
+            [
+              "Don't waste this beautiful day.",
+              "このすてきな日を無駄にしないで。"
+            ],
+            [
+              "Don't waste time comparing yourself to others.",
+              "人と比べることに、時間を使わないで。"
+            ]
+          ]
+        }
+      ],
+      "talks": [],
+      "src": "IMG_3368.jpg"
+    },
+    {
+      "id": "tabiji",
+      "kind": "own",
+      "image": "/images/cards/tabiji.jpg",
+      "text": "いかに、\n旅路を楽しむか。",
+      "en": "It's all about\nhow you enjoy the journey.",
+      "meg": "",
+      "tip": [
+        "It's all about〜＝大事なのは〜につきる。",
+        "journey＝旅路、道のり。"
+      ],
+      "katamari": [
+        {
+          "form": "It's all about ＿＿.",
+          "ex": [
+            [
+              "It's all about balance.",
+              "大事なのはバランス。"
+            ],
+            [
+              "It's all about timing.",
+              "すべてはタイミング。"
+            ],
+            [
+              "It's all about how you feel.",
+              "大事なのは、どう感じるか。"
+            ],
+            [
+              "Yoga is all about the breath.",
+              "ヨガは呼吸がすべて。"
+            ]
+          ]
+        }
+      ],
+      "talks": [],
+      "src": "IMG_4768.JPG"
+    },
+    {
+      "id": "itchae",
+      "kind": "own",
+      "image": "/images/cards/itchae.jpg",
+      "text": "向こうに何があるか\n気になってしょうがないなら\n先延ばしにしないで\n言い訳しないで\n行っちゃえ\nやっちゃえ",
+      "en": "If you can't stop wondering\nwhat's over there,\ndon't put it off,\ndon't make excuses—\njust go,\njust do it.",
+      "meg": "",
+      "tip": [
+        "put off＝先延ばしにする。",
+        "make excuses＝言い訳をする。"
+      ],
+      "katamari": [
+        {
+          "form": "Don't ＿＿. Just ＿＿.",
+          "ex": [
+            [
+              "Don't think. Just feel.",
+              "考えないで、感じて。"
+            ],
+            [
+              "Don't wait. Just start.",
+              "待たないで、始めよう。"
+            ],
+            [
+              "Don't worry. Just breathe.",
+              "心配しないで、ただ呼吸して。"
+            ],
+            [
+              "Don't push. Just let it flow.",
+              "押さないで、流れにまかせて。"
+            ]
+          ]
+        }
+      ],
+      "talks": [],
+      "src": "msimg-1.001.jpeg"
     }
   ]
 }
