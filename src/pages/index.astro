@@ -13,7 +13,7 @@ const items: Item[] = [
     const thumb = mine.map((t) => firstImage(t.body)).find(Boolean);
     return { key: dateKey(c.data.date), href: `/class/${c.id}/`, date: c.data.date, kind: c.data.kind, title: c.data.title, count: mine.length, thumb };
   }),
-  ...talks.filter((t) => !t.data.class).map((t) => ({ key: dateKey(t.data.date), href: `/talk/${t.id}/`, date: t.data.date ?? '', kind: 'お話', title: t.data.title, lead: t.data.hitokoto[0], thumb: firstImage(t.body) })),
+  ...talks.filter((t) => !t.data.class).map((t) => ({ key: dateKey(t.data.date), href: `/talk/${t.id}/`, date: t.data.date ?? '', kind: t.data.kind ?? 'お話', title: t.data.title, lead: t.data.hitokoto[0], thumb: firstImage(t.body) })),
 ].sort((a, b) => b.key - a.key);
 ---
 <Base type="website">
