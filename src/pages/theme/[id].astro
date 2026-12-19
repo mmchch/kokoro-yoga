@@ -35,7 +35,7 @@ const when = (t: any) => dateLabel(t.data.class ?? t.data.date);
           if (!t) return null;
           return (
             <a class="th-item" href={`/talk/${t.id}/`}>
-              <span class="th-when">{when(t)}のお話</span>
+              <span class="th-when">{when(t)}の{t.data.kind ?? 'お話'}</span>
               <span class="hand th-title">{t.data.title}</span>
               {t.data.hitokoto[0] && <span class="th-hito">{t.data.hitokoto[0]}</span>}
             </a>

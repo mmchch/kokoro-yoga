@@ -22,6 +22,7 @@ const talks = defineCollection({
     class: z.string().optional(),       // どのクラスの日のお話か（classes のファイル名＝日付）。なければ単独のお話
     part: z.number().optional(),        // その日の何話目か
     date: z.string().optional(),        // 単独のお話の日付
+    kind: z.string().optional(),        // 単独のときの種類（エッセイなど）。なければ「お話」
     hitokoto: z.array(z.string()).default([]),   // 一言（本文からそのまま）
     posted: z.string().optional(),      // 載せた日
     links: z.array(z.object({ label: z.string(), href: z.string() })).default([]), // つながりのあるページ（博物館など）
