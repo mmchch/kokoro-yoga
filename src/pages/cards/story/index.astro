@@ -3,15 +3,18 @@ import Base from '../../../layouts/Base.astro';
 import data from '../../../data/cards.json';
 import { dateLabel } from '../../../lib';
 // ストーリーズ用：めぐみがスマホで開いて、画像をインスタに送る・保存する、リンクスタンプ用のURLをコピーするページ
-// 新しい日から3日分。画像は /cards/story/<id>.png（ビルドのとき自動でできる）
+// めぐみのひと言（meg）があるカードだけ、新しい日から7日分。画像は /cards/story/<id>.png（ビルドのとき自動でできる）
 const site = Astro.site!.href.replace(/\/$/, '');
-const days = [...new Set(data.cards.map((c: any) => c.posted))].sort().reverse().slice(0, 3);
-const groups = days.map((d) => ({ day: d, cards: data.cards.filter((c: any) => c.posted === d) }));
+const cards = data.cards.filter((c: any) => c.meg);
+const days = [...new Set(cards.map((c: any) => c.posted))].sort().reverse().slice(0, 7);
+const groups = days.map((d) => ({ day: d, cards: cards.filter((c: any) => c.posted === d) }));
+// リンクスタンプの文言（めぐみ決定 2026-12-20）
+const STAMP = '英語のヒントとひと言はこちら';
 ---
 <Base title="ストーリーズ用のお守りカード" share={false} noindex>
   <main class="narrow" style="padding-top:32px;padding-bottom:88px">
     <h1 class="hand" style="font-size:24px;margin:0 0 8px">ストーリーズ用のお守りカード</h1>
-    <p class="st-how">①「インスタに送る」を押すと、そのままストーリーズに出せます（保存してから貼ってもOK）。<br />②「リンクをコピー」して、ストーリーズのリンクスタンプに貼ります。</p>
+    <p class="st-how">①「インスタに送る」を押すと、そのままストーリーズに出せます（保存してから貼ってもOK）。<br />②「リンクをコピー」して、ストーリーズのリンクスタンプに貼ります。<br />③「文言をコピー」して、リンクスタンプの文字（「ステッカーのテキストをカスタマイズ」）に貼ります。<br />※めぐみのひと言があるカードだけ出ています。</p>
     {groups.map((g) => (
       <section>
         <p class="st-day">{dateLabel(g.day)}</p>
@@ -22,6 +25,8 @@ const groups = days.map((d) => ({ day: d, cards: data.cards.filter((c: any) => c
               <button type="button" class="st-btn" data-share={`/cards/story/${c.id}.png`} data-name={`${c.id}.png`}>インスタに送る</button>
               <a class="st-btn st-sub" href={`/cards/story/${c.id}.png`} download={`${c.id}.png`}>保存する</a>
               <button type="button" class="st-btn st-sub" data-copy={`${site}/cards/${c.id}/`}>リンクをコピー</button>
+              <p class="st-stamp">「{STAMP}」</p>
+              <button type="button" class="st-btn st-sub" data-copy={STAMP}>文言をコピー</button>
             </div>
           ))}
         </div>
@@ -49,5 +54,6 @@ const groups = days.map((d) => ({ day: d, cards: data.cards.filter((c: any) => c
   .st-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .st-card img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
   .st-btn{display:block;width:100%;margin-top:8px;padding:10px 0;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:14px;text-align:center;text-decoration:none;cursor:pointer}
+  .st-stamp{margin:12px 0 0;font-size:12px;color:var(--sub);text-align:center;line-height:1.6}
   .st-sub{background:var(--bg2);color:var(--ink)}
 </style>
