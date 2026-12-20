@@ -34,7 +34,7 @@ const br = (s: string) => s.split('\n');
     {card.meg && (
       <section class="cp-meg">
         <p class="cp-meg-h"><img src="/lotus.png" alt="" width="22" height="22" />めぐみのひと言</p>
-        {card.meg.split('\n\n').map((para: string) => {
+        {card.meg.replace(/\n*(\[\[[\s\S]*?\]\])\n*/g, '\n\n$1\n\n').split(/\n{2,}/).filter((x: string) => x.trim()).map((para: string) => {
           const kata = /^\[\[(.*)\]\]$/s.exec(para);
           const t = kata ? kata[1] : para;
           return <p class={kata ? 'kata hand' : ''}>{br(t).map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>;
