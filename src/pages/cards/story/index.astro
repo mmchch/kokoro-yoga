@@ -23,7 +23,7 @@ const STAMP = '英語のヒントとひと言はこちら';
             <div class="st-card">
               <img src={`/cards/story/${c.id}.png`} alt="" loading="lazy" width="1080" height="1920" />
               <button type="button" class="st-btn" data-share={`/cards/story/${c.id}.png`} data-name={`${c.id}.png`}>インスタに送る</button>
-              <a class="st-btn st-sub" href={`/cards/story/${c.id}.png`} download={`${c.id}.png`}>保存する</a>
+              <a class="st-btn st-sub" data-save href={`/cards/story/${c.id}.png`} download={`${c.id}.png`}>写真に保存</a>
               <button type="button" class="st-btn st-sub" data-copy={`${site}/cards/${c.id}/`}>リンクをコピー</button>
               <p class="st-stamp">「{STAMP}」</p>
               <button type="button" class="st-btn st-sub" data-copy={STAMP}>文言をコピー</button>
@@ -42,6 +42,17 @@ const STAMP = '英語のヒントとひと言はこちら';
       if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file] });
       else location.href = b.dataset.share!;
     } catch (e) { /* 送るのをやめたときは何もしない */ }
+  }));
+  // スマホでは共有メニューを開く（「画像を保存」で写真アプリに入る）。パソコンはふつうにダウンロード
+  document.querySelectorAll<HTMLAnchorElement>('[data-save]').forEach((a) => a.addEventListener('click', async (ev) => {
+    if (!navigator.share || a.dataset.dl) return;
+    ev.preventDefault();
+    try {
+      const blob = await (await fetch(a.href)).blob();
+      const file = new File([blob], a.getAttribute('download')!, { type: 'image/png' });
+      if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file] }); return; }
+    } catch (e) { return; /* やめたときは何もしない */ }
+    a.dataset.dl = '1'; a.click(); delete a.dataset.dl;
   }));
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
     await navigator.clipboard.writeText(b.dataset.copy!);
