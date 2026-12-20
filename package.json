@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
+    "@astrojs/sitemap": "^3.7.8",
     "astro": "^7.4.13",
     "page-flip": "^2.0.7"
   },
