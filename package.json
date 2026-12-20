@@ -9,8 +9,10 @@
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
     "@astrojs/sitemap": "^3.7.8",
+    "@resvg/resvg-js": "^2.6.2",
     "astro": "^7.4.13",
-    "page-flip": "^2.0.7"
+    "page-flip": "^2.0.7",
+    "satori": "^0.67.1"
   },
   "private": true,
   "type": "module"

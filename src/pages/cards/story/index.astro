@@ -1,0 +1,53 @@
+---
+import Base from '../../../layouts/Base.astro';
+import data from '../../../data/cards.json';
+import { dateLabel } from '../../../lib';
+// ストーリーズ用：めぐみがスマホで開いて、画像をインスタに送る・保存する、リンクスタンプ用のURLをコピーするページ
+// 新しい日から3日分。画像は /cards/story/<id>.png（ビルドのとき自動でできる）
+const site = Astro.site!.href.replace(/\/$/, '');
+const days = [...new Set(data.cards.map((c: any) => c.posted))].sort().reverse().slice(0, 3);
+const groups = days.map((d) => ({ day: d, cards: data.cards.filter((c: any) => c.posted === d) }));
+---
+<Base title="ストーリーズ用のお守りカード" share={false}>
+  <main class="narrow" style="padding-top:32px;padding-bottom:88px">
+    <h1 class="hand" style="font-size:24px;margin:0 0 8px">ストーリーズ用のお守りカード</h1>
+    <p class="st-how">①「インスタに送る」を押すと、そのままストーリーズに出せます（保存してから貼ってもOK）。<br />②「リンクをコピー」して、ストーリーズのリンクスタンプに貼ります。</p>
+    {groups.map((g) => (
+      <section>
+        <p class="st-day">{dateLabel(g.day)}</p>
+        <div class="st-row">
+          {g.cards.map((c: any) => (
+            <div class="st-card">
+              <img src={`/cards/story/${c.id}.png`} alt="" loading="lazy" width="1080" height="1920" />
+              <button type="button" class="st-btn" data-share={`/cards/story/${c.id}.png`} data-name={`${c.id}.png`}>インスタに送る</button>
+              <a class="st-btn st-sub" href={`/cards/story/${c.id}.png`} download={`${c.id}.png`}>保存する</a>
+              <button type="button" class="st-btn st-sub" data-copy={`${site}/cards/${c.id}/`}>リンクをコピー</button>
+            </div>
+          ))}
+        </div>
+      </section>
+    ))}
+  </main>
+</Base>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) => b.addEventListener('click', async () => {
+    try {
+      const blob = await (await fetch(b.dataset.share!)).blob();
+      const file = new File([blob], b.dataset.name!, { type: 'image/png' });
+      if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file] });
+      else location.href = b.dataset.share!;
+    } catch (e) { /* 送るのをやめたときは何もしない */ }
+  }));
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(b.dataset.copy!);
+    const t = b.textContent; b.textContent = 'コピーしました'; setTimeout(() => (b.textContent = t), 1600);
+  }));
+</script>
+<style>
+  .st-how{font-size:14px;color:var(--sub);line-height:1.9;margin:0 0 24px}
+  .st-day{margin:32px 0 12px;font-size:13px;letter-spacing:.1em;color:var(--accent);font-weight:700}
+  .st-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .st-card img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+  .st-btn{display:block;width:100%;margin-top:8px;padding:10px 0;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:14px;text-align:center;text-decoration:none;cursor:pointer}
+  .st-sub{background:var(--bg2);color:var(--ink)}
+</style>
