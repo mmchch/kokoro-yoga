@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Invite from '../components/Invite.astro';
 import { dateKey, dateLabel, firstImage } from '../lib';
+import kimochi from '../data/kimochi.json';
 // トップ：クラスの日ごとの塊と、単独のお話を、新しい順に並べる。ファイルを足すだけで増える
 const classes = await getCollection('classes');
 const talks = await getCollection('talks');
@@ -32,6 +33,10 @@ const items: Item[] = [
         <p class="ky-about"><a href="/kotoba/">ほぐれることば →</a>　<a href="/theme/">テーマで読む →</a>　<a href="/jikkyo/">実況・心のヨガ →</a>　<a href="/about/">このサイトについて →</a></p>
       </div>
     </div>
+    <section class="narrow ky-km">
+      <h2 class="ky-km-h">今、こんな気持ちのあなたへ</h2>
+      <ul>{kimochi.items.map((k) => <li><a class="hand" href={`/kimochi/${k.id}/`}>{k.word}</a></li>)}</ul>
+    </section>
     <section style="background:var(--bg2);padding-top:16px;padding-bottom:48px">
       {items.map((it) => (
         <a href={it.href} class="narrow ky-item">
@@ -59,4 +64,11 @@ const items: Item[] = [
   .ky-thumb{width:120px;height:80px;object-fit:cover;border-radius:6px;flex:none}
   .ky-text{flex:1;min-width:0}
   @media (max-width:560px){.ky-thumb{width:88px;height:64px}}
+  .ky-km{padding-bottom:48px}
+  .ky-km-h{margin:0 0 12px;font-size:13px;letter-spacing:.15em;color:var(--accent);font-weight:700;text-align:center}
+  .ky-km ul{list-style:none;margin:0 auto;padding:0;max-width:520px}
+  .ky-km li{border-bottom:1px solid var(--line)}
+  .ky-km li a{display:block;padding:12px 4px;color:var(--ink);text-decoration:none;font-size:17px;line-height:1.7}
+  .ky-km li a::after{content:' →';color:var(--accent)}
+  .ky-km li a:hover{color:var(--accent)}
 </style>
