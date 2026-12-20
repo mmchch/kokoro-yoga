@@ -2,8 +2,8 @@
 import '../styles/global.css';
 import Share from '../components/Share.astro';
 import { MUSEUM, SCHOOL, TAPESTRY_ON } from '../lib';
-interface Props { title?: string; description?: string; image?: string; type?: 'website' | 'article'; share?: boolean; }
-const { title, image = '/ogp/default.jpg', type = 'article', share = true, description = '心をほぐす・心のヨガ — 読むヨガ。内側からほぐれる視点やことばを、ゆっくりどうぞ。' } = Astro.props;
+interface Props { title?: string; description?: string; image?: string; type?: 'website' | 'article'; share?: boolean; noindex?: boolean; }
+const { title, image = '/ogp/default.jpg', type = 'article', share = true, noindex = false, description = '心をほぐす・心のヨガ — 読むヨガ。内側からほぐれる視点やことばを、ゆっくりどうぞ。' } = Astro.props;
 const full = title ? `${title}｜心をほぐす・心のヨガ` : '心をほぐす・心のヨガ';
 // OGP（SNSでシェアしたときに出る題・説明・写真）。写真はページの写真、なければ /ogp/default.jpg
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
@@ -24,6 +24,7 @@ const GOOGLE_VERIFY = 'K5QAJuEhnzZjssw1FeQgOL_Azph225lrGbqY3Dcswmg';
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="canonical" href={pageUrl} />
   <link rel="sitemap" href="/sitemap-index.xml" />
+  {noindex && <meta name="robots" content="noindex" />}
   {GOOGLE_VERIFY && <meta name="google-site-verification" content={GOOGLE_VERIFY} />}
   <meta property="og:site_name" content="心をほぐす・心のヨガ" />
   <meta property="og:locale" content="ja_JP" />

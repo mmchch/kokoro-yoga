@@ -8,7 +8,7 @@ const site = Astro.site!.href.replace(/\/$/, '');
 const days = [...new Set(data.cards.map((c: any) => c.posted))].sort().reverse().slice(0, 3);
 const groups = days.map((d) => ({ day: d, cards: data.cards.filter((c: any) => c.posted === d) }));
 ---
-<Base title="ストーリーズ用のお守りカード" share={false}>
+<Base title="ストーリーズ用のお守りカード" share={false} noindex>
   <main class="narrow" style="padding-top:32px;padding-bottom:88px">
     <h1 class="hand" style="font-size:24px;margin:0 0 8px">ストーリーズ用のお守りカード</h1>
     <p class="st-how">①「インスタに送る」を押すと、そのままストーリーズに出せます（保存してから貼ってもOK）。<br />②「リンクをコピー」して、ストーリーズのリンクスタンプに貼ります。</p>
