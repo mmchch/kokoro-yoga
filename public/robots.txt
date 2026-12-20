@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kokoro-yoga.eigokb.workers.dev/sitemap-index.xml
