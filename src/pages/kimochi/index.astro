@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import data from '../../data/kimochi.json';
+// 今、こんな気持ちのあなたへ：悩みの言葉から、お話を探す入口。言葉は src/data/kimochi.json に足すだけ
+---
+<Base title="今、こんな気持ちのあなたへ" description="考えすぎて頭がぐるぐるする、自分を好きになれない、人の目が気になる……。今の気持ちに近い言葉から、心のヨガのお話を探せます。">
+  <main class="narrow" style="padding-top:28px;padding-bottom:88px">
+    <Crumbs items={[{ label: '今、こんな気持ちのあなたへ' }]} />
+    <h1 class="hand" style="margin:0 0 20px;font-size:28px;line-height:1.6">今、こんな気持ちのあなたへ</h1>
+    <p class="hand km-lead">今の気持ちに近い言葉を、ひとつ選んでみてください。<br />そんなときに読んでほしいお話を集めました。</p>
+    {data.items.map((k) => (
+      <a class="km-card hand" href={`/kimochi/${k.id}/`}>{k.word}</a>
+    ))}
+    <p style="margin-top:48px;text-align:center;font-size:15px"><a href="/theme/">テーマで読む →</a></p>
+  </main>
+</Base>
+<style>
+  .km-lead{margin:8px 0 24px;padding:20px 22px;background:var(--bg2);border-left:3px solid var(--accent);border-radius:6px;color:var(--ink);font-size:17px;line-height:2}
+  .km-card{display:block;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:20px;line-height:1.7}
+  .km-card::after{content:' →';color:var(--accent)}
+  .km-card:hover{color:var(--accent)}
+</style>

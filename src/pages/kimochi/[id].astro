@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import { dateLabel } from '../../lib';
+import data from '../../data/kimochi.json';
+import themes from '../../data/themes.json';
+// 悩みの言葉ひとつのページ：見出し＝その言葉（検索で見つけてもらうため）、お話の題と一言、つながるテーマ
+export function getStaticPaths() {
+  return data.items.map((k) => ({ params: { id: k.id }, props: { k } }));
+}
+const { k } = Astro.props as { k: any };
+const talks = await getCollection('talks');
+const byId = new Map(talks.map((t) => [t.id, t]));
+const list = k.talks.map((id: string) => byId.get(id)).filter(Boolean);
+const ths = k.themes.map((id: string) => themes.themes.find((t: any) => t.id === id)).filter(Boolean);
+const titles = list.slice(0, 3).map((t: any) => `「${t.data.title}」`).join('');
+---
+<Base title={`${k.word}とき`} description={`${k.word}。そんなときに読んでほしい、心のヨガのお話。${titles}`}>
+  <main class="narrow" style="padding-top:28px;padding-bottom:88px">
+    <Crumbs items={[{ label: '今、こんな気持ちのあなたへ', href: '/kimochi/' }, { label: k.word }]} />
+    <p class="label">今、こんな気持ちのあなたへ</p>
+    <h1 class="hand" style="margin:0 0 12px;font-size:28px;line-height:1.6">{k.word}</h1>
+    <p class="km-sub">そんなときに読んでほしいお話です。気になる題から、どうぞ。</p>
+    {list.map((t: any) => (
+      <a class="km-item" href={`/talk/${t.id}/`}>
+        <span class="km-when">{dateLabel(t.data.class ?? t.data.date)}の{t.data.kind ?? 'お話'}</span>
+        <span class="hand km-title">{t.data.title}</span>
+        {t.data.hitokoto[0] && <span class="km-hito">{t.data.hitokoto[0]}</span>}
+      </a>
+    ))}
+    {ths.length > 0 && (
+      <section class="km-th">
+        <p class="km-h">もっと読みたいときは</p>
+        {ths.map((t: any) => <p><a href={`/theme/${t.id}/`}>テーマ「{t.title}」→</a></p>)}
+      </section>
+    )}
+    <p style="margin-top:48px;text-align:center;font-size:15px"><a href="/kimochi/">ほかの気持ちから探す →</a></p>
+  </main>
+</Base>
+<style>
+  .km-sub{margin:0 0 16px;color:var(--sub);font-size:15px}
+  .km-item{display:block;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+  .km-when{display:block;font-size:12px;color:var(--mute)}
+  .km-title{display:block;font-size:20px;line-height:1.7}
+  .km-hito{display:block;margin-top:6px;font-size:14px;line-height:1.9;color:var(--sub)}
+  .km-item:hover .km-title{color:var(--accent)}
+  .km-th{margin-top:40px}
+  .km-th p{margin:0 0 8px;font-size:15px}
+  .km-h{font-size:13px !important;letter-spacing:.15em;color:var(--accent);font-weight:700}
+</style>
