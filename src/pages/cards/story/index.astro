@@ -14,7 +14,7 @@ const STAMP = '英語のヒントとひと言はこちら';
 <Base title="ストーリーズ用のお守りカード" share={false} noindex>
   <main class="narrow" style="padding-top:32px;padding-bottom:88px">
     <h1 class="hand" style="font-size:24px;margin:0 0 8px">ストーリーズ用のお守りカード</h1>
-    <p class="st-how">①「インスタに送る」を押すと、そのままストーリーズに出せます（保存してから貼ってもOK）。<br />②「リンクをコピー」して、ストーリーズのリンクスタンプに貼ります。<br />③「文言をコピー」して、リンクスタンプの文字（「ステッカーのテキストをカスタマイズ」）に貼ります。<br />④出したら、画像の上の「ストーリーズ」「リール」を押して印をつけます（✓と日付が付きます。もう一度押すと消えます）。印はこのスマホに残ります。<br />※めぐみのひと言があるカードだけ出ています。</p>
+    <p class="st-how">①「インスタに送る」を押すと、そのままストーリーズに出せます（保存してから貼ってもOK）。<br />②「リンクをコピー」して、ストーリーズのリンクスタンプに貼ります。<br />③「文言をコピー」して、リンクスタンプの文字（「ステッカーのテキストをカスタマイズ」）に貼ります。<br />④出したら、画像の上の「ストーリーズ」「リール」を押して印をつけます（✓と日付が付きます。もう一度押すと消えます）。印はiPhoneとiPadのどちらから見ても同じです。<br />※めぐみのひと言があるカードだけ出ています。</p>
     {groups.map((g) => (
       <section>
         <p class="st-day">{dateLabel(g.day)}</p>
@@ -58,9 +58,17 @@ const STAMP = '英語のヒントとひと言はこちら';
     } catch (e) { return; /* やめたときは何もしない */ }
     a.dataset.dl = '1'; a.click(); delete a.dataset.dl;
   }));
-  // 出した印（この端末の localStorage に「カードid:story/reel」→日付）
+  // 出した印（「カードid:story/reel」→日付）。サーバー（/api/marks）に置くので、iPhone でも iPad でも同じに見える
+  // つながらないときに備えて、この端末の localStorage にも写しを持つ
   const KEY = 'kokoro-story-done';
-  const done: Record<string, string> = JSON.parse(localStorage.getItem(KEY) || '{}');
+  let done: Record<string, string> = JSON.parse(localStorage.getItem(KEY) || '{}');
+  const save = () => localStorage.setItem(KEY, JSON.stringify(done));
+  const send = async (set: Record<string, string | null>) => {
+    try {
+      const r = await fetch('/api/marks', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ set }) });
+      if (r.ok) { done = await r.json(); save(); paint(); }
+    } catch (e) { /* つながらないときは、この端末の印だけ */ }
+  };
   const paint = () => document.querySelectorAll<HTMLElement>('.st-card').forEach((card) => {
     let any = false;
     card.querySelectorAll<HTMLButtonElement>('[data-mark]').forEach((b) => {
@@ -73,11 +81,25 @@ const STAMP = '英語のヒントとひと言はこちら';
   });
   document.querySelectorAll<HTMLButtonElement>('[data-mark]').forEach((b) => b.addEventListener('click', () => {
     const k = `${(b.closest('.st-card') as HTMLElement).dataset.id}:${b.dataset.mark}`;
+    let v: string | null = null;
     if (done[k]) delete done[k];
-    else { const n = new Date(); done[k] = `${n.getMonth() + 1}/${n.getDate()}`; }
-    localStorage.setItem(KEY, JSON.stringify(done)); paint();
+    else { const n = new Date(); v = done[k] = `${n.getMonth() + 1}/${n.getDate()}`; }
+    save(); paint(); send({ [k]: v });
   }));
   paint();
+  // サーバーの印を読みこむ。最初の1回だけ、この端末にだけある印（前からの分）をサーバーにも送る
+  (async () => {
+    try {
+      const r = await fetch('/api/marks', { cache: 'no-store' });
+      if (!r.ok) return;
+      const server: Record<string, string> = await r.json();
+      const first = !localStorage.getItem(KEY + '-synced');
+      const only = first ? Object.fromEntries(Object.entries(done).filter(([k]) => !(k in server))) : {};
+      done = server; save(); paint();
+      localStorage.setItem(KEY + '-synced', '1');
+      if (Object.keys(only).length) send(only);
+    } catch (e) { /* つながらないときは、この端末の印だけ */ }
+  })();
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
     await navigator.clipboard.writeText(b.dataset.copy!);
     const t = b.textContent; b.textContent = 'コピーしました'; setTimeout(() => (b.textContent = t), 1600);
