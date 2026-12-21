@@ -11,6 +11,7 @@ const classes = defineCollection({
     date: z.string(),                   // 2020-12-01
     kind: z.string().default('心のヨガクラス'),
     posted: z.string().optional(),      // 載せた日
+    cover: z.string().optional(),       // この日の代表の挿絵（/images/〜）。なければ、いちばん前のお話の絵
   }),
 });
 

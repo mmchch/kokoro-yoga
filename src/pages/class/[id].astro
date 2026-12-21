@@ -12,14 +12,17 @@ export async function getStaticPaths() {
 const { c } = Astro.props;
 const talks = (await getCollection('talks', (t) => t.data.class === c.id)).sort((a, b) => (a.data.part ?? 0) - (b.data.part ?? 0));
 // シェア用の説明文：いつのクラスか＋お話の題
+// この日の代表の挿絵：cover があればそれ、なければいちばん前のお話の絵
+const cover = c.data.cover ?? talks.map((t) => firstImage(t.body)).find(Boolean);
 const desc = `${dateLabel(c.data.date)}の${c.data.kind}の${talks.length}のお話。どんな順番でも、途中からでも大丈夫。` + talks.map((t) => t.data.title).join('／');
 ---
-<Base title={c.data.title} description={desc.length > 120 ? `${desc.slice(0, 120)}…` : desc}>
+<Base title={c.data.title} image={cover} description={desc.length > 120 ? `${desc.slice(0, 120)}…` : desc}>
   <main class="narrow" style="padding-top:28px;padding-bottom:88px">
     <Crumbs items={[{ label: `${dateLabel(c.data.date)}のお話一覧` }]} />
     <p class="label" style="text-align:center">{dateLabel(c.data.date)}の{c.data.kind}</p>
     <h1 class="hand" style="margin:0 0 12px;font-size:32px;line-height:1.5;text-align:center">{c.data.title}</h1>
     {c.data.posted && <p style="margin:0 0 20px;font-size:12px;color:var(--mute);text-align:center">{dateLabel(c.data.posted)} 掲載</p>}
+    {cover && <img class="ky-cover" src={cover} alt="" />}
     <div style="margin:0 0 36px"><Invite sub="どんな順番でも、途中からでも大丈夫。" /></div>
     <ol class="ky-list">
       {talks.map((t) => (
@@ -38,6 +41,7 @@ const desc = `${dateLabel(c.data.date)}の${c.data.kind}の${talks.length}のお
   </main>
 </Base>
 <style>
+  .ky-cover{display:block;width:100%;max-width:560px;max-height:420px;object-fit:cover;margin:8px auto 28px;border-radius:8px}
   .ky-list{list-style:none;margin:0;padding:0}
   .ky-list li{border-bottom:1px solid var(--line)}
   .ky-list a{display:block;padding:22px 0;color:var(--ink);text-decoration:none}

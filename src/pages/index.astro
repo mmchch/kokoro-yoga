@@ -11,7 +11,7 @@ type Item = { key: number; href: string; date: string; kind: string; title: stri
 const items: Item[] = [
   ...classes.map((c) => {
     const mine = talks.filter((t) => t.data.class === c.id).sort((a, b) => (a.data.part ?? 0) - (b.data.part ?? 0));
-    const thumb = mine.map((t) => firstImage(t.body)).find(Boolean);
+    const thumb = c.data.cover ?? mine.map((t) => firstImage(t.body)).find(Boolean);
     return { key: dateKey(c.data.date), href: `/class/${c.id}/`, date: c.data.date, kind: c.data.kind, title: c.data.title, count: mine.length, thumb };
   }),
   ...talks.filter((t) => !t.data.class).map((t) => ({ key: dateKey(t.data.date), href: `/talk/${t.id}/`, date: t.data.date ?? '', kind: t.data.kind ?? 'お話', title: t.data.title, lead: t.data.hitokoto[0], thumb: firstImage(t.body) })),
