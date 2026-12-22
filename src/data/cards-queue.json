@@ -2,44 +2,6 @@
   "_memo": "出番待ちのカード（メグさんが確認ずみのものだけ入れる）。毎朝6時ごろ、quote と own を1枚ずつ cards.json に移して公開する。書き方は cards.json と同じ。own は image に /images/cards/〜.jpg、text に画像の中の言葉",
   "queue": [
     {
-      "id": "ima-suru-sentaku",
-      "kind": "own",
-      "image": "/images/cards/ima-suru-sentaku.jpg",
-      "text": "今する選択が\n明るい未来を作る。",
-      "en": "The choices you make now\ncreate a bright future.",
-      "meg": "",
-      "tip": [
-        "make a choice＝選択をする（do ではなく make）。",
-        "create＝作り出す。"
-      ],
-      "katamari": [
-        {
-          "form": "make a ＿＿",
-          "ex": [
-            [
-              "make a choice",
-              "選ぶ"
-            ],
-            [
-              "make a decision",
-              "決める"
-            ],
-            [
-              "make a wish",
-              "願いごとをする"
-            ],
-            [
-              "make a difference",
-              "違いを生む、役に立つ"
-            ]
-          ],
-          "hint": "make と仲良しの言葉"
-        }
-      ],
-      "talks": [],
-      "src": "IMG_3493.jpg"
-    },
-    {
       "id": "ano-toki",
       "kind": "own",
       "image": "/images/cards/ano-toki.jpg",
