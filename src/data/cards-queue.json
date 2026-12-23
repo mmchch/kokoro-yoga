@@ -2,43 +2,6 @@
   "_memo": "出番待ちのカード（メグさんが確認ずみのものだけ入れる）。毎朝6時ごろ、quote と own を1枚ずつ cards.json に移して公開する。書き方は cards.json と同じ。own は image に /images/cards/〜.jpg、text に画像の中の言葉",
   "queue": [
     {
-      "id": "ano-toki",
-      "kind": "own",
-      "image": "/images/cards/ano-toki.jpg",
-      "text": "あの時があったから、\n今がある。\n全てに感謝。",
-      "en": "Because of those days,\nI am who I am now.\nGrateful for everything.",
-      "meg": "",
-      "tip": [
-        "because of〜＝〜のおかげで（「〜のせいで」にも使います）。",
-        "grateful for〜＝〜に感謝している。"
-      ],
-      "katamari": [
-        {
-          "form": "Grateful for ＿＿.",
-          "ex": [
-            [
-              "Grateful for today.",
-              "今日に感謝。"
-            ],
-            [
-              "Grateful for my body.",
-              "体に感謝。"
-            ],
-            [
-              "Grateful for the little things.",
-              "小さなことに感謝。"
-            ],
-            [
-              "Grateful for every lesson.",
-              "すべての学びに感謝。"
-            ]
-          ]
-        }
-      ],
-      "talks": [],
-      "src": "IMG_2963.jpg"
-    },
-    {
       "id": "arugamama",
       "kind": "own",
       "image": "/images/cards/arugamama.jpg",
