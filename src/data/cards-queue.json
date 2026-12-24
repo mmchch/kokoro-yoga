@@ -2,44 +2,6 @@
   "_memo": "出番待ちのカード（メグさんが確認ずみのものだけ入れる）。毎朝6時ごろ、quote と own を1枚ずつ cards.json に移して公開する。書き方は cards.json と同じ。own は image に /images/cards/〜.jpg、text に画像の中の言葉",
   "queue": [
     {
-      "id": "arugamama",
-      "kind": "own",
-      "image": "/images/cards/arugamama.jpg",
-      "text": "自然に\n自由に、\nあるがまま。",
-      "en": "Naturally,\nfreely,\njust as you are.",
-      "meg": "",
-      "tip": [
-        "-ly を付けると「〜に」（natural → naturally、free → freely）。",
-        "just as you are＝ありのままで。"
-      ],
-      "katamari": [
-        {
-          "form": "just as ＿＿ is / are",
-          "ex": [
-            [
-              "You are perfect just as you are.",
-              "そのままのあなたで完璧。"
-            ],
-            [
-              "Come just as you are.",
-              "そのままの姿で来てね。"
-            ],
-            [
-              "I love you just as you are.",
-              "ありのままのあなたが好き。"
-            ],
-            [
-              "Leave it just as it is.",
-              "そのままにしておいて。"
-            ]
-          ],
-          "hint": "「〜のままで」"
-        }
-      ],
-      "talks": [],
-      "src": "IMG_3422.jpg"
-    },
-    {
       "id": "hajimekara",
       "kind": "own",
       "image": "/images/cards/hajimekara.jpg",
