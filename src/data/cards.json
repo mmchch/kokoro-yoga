@@ -188,7 +188,13 @@
           ]
         }
       ],
-      "posted": "2026-12-16"
+      "posted": "2026-12-16",
+      "words": [
+        {
+          "id": "get",
+          "here": "下の例文の it gets easier は、「より簡単」というところにたどり着く get。"
+        }
+      ]
     },
     {
       "id": "jibun-no-kankaku",
@@ -311,7 +317,13 @@
         }
       ],
       "talks": [],
-      "posted": "2026-12-16"
+      "posted": "2026-12-16",
+      "words": [
+        {
+          "id": "take",
+          "here": "Wherever this feeling takes me は、この感覚が私の手を取って、連れて行ってくれる take。"
+        }
+      ]
     },
     {
       "id": "soul-directs",
@@ -399,7 +411,13 @@
         "20201124-6",
         "20201124-9"
       ],
-      "posted": "2026-12-17"
+      "posted": "2026-12-17",
+      "words": [
+        {
+          "id": "turn",
+          "here": "turn your attention to は、意識の向きを、くるっとそちらへ変える turn。"
+        }
+      ]
     },
     {
       "id": "be-kind",
@@ -486,7 +504,13 @@
         "20201020-6",
         "20201020-10"
       ],
-      "posted": "2026-12-18"
+      "posted": "2026-12-18",
+      "words": [
+        {
+          "id": "on",
+          "here": "a pat on the back は、手が背中にぽんと触れる on。"
+        }
+      ]
     },
     {
       "id": "only-limits",
@@ -531,7 +555,13 @@
           ]
         }
       ],
-      "posted": "2026-12-19"
+      "posted": "2026-12-19",
+      "words": [
+        {
+          "id": "through",
+          "here": "下の例文の The only way out is through. は「出口への道は、通り抜けることだけ」。よけて回らずに、まん中を通って行きます。"
+        }
+      ]
     },
     {
       "id": "subete-wo-plus",
@@ -572,7 +602,13 @@
         "20201201-8",
         "20201013-9"
       ],
-      "posted": "2026-12-19"
+      "posted": "2026-12-19",
+      "words": [
+        {
+          "id": "let",
+          "here": "下の例文の letting go は、にぎっていた手をひらいて、行かせてあげること。だから「手放す」になります。"
+        }
+      ]
     },
     {
       "id": "journey",
@@ -708,7 +744,13 @@
           ]
         }
       ],
-      "posted": "2026-12-21"
+      "posted": "2026-12-21",
+      "words": [
+        {
+          "id": "with",
+          "here": "bring it with you は、喜びをすぐそばに連れて、一緒に行く with。"
+        }
+      ]
     },
     {
       "id": "nukeru-shunkan",
@@ -747,7 +789,13 @@
       "talks": [
         "20201013-12"
       ],
-      "posted": "2026-12-21"
+      "posted": "2026-12-21",
+      "words": [
+        {
+          "id": "through",
+          "here": "break through は、壁を破って（break）、向こう側へ抜ける through。"
+        }
+      ]
     },
     {
       "id": "ima-suru-sentaku",
@@ -786,7 +834,13 @@
       ],
       "talks": [],
       "src": "IMG_3493.jpg",
-      "posted": "2026-12-22"
+      "posted": "2026-12-22",
+      "words": [
+        {
+          "id": "make",
+          "here": "make a choice は、選択を自分で生み出す make。make a wish（願いごとをする）も同じです。"
+        }
+      ]
     },
     {
       "id": "ano-toki",
@@ -824,7 +878,13 @@
       ],
       "talks": [],
       "src": "IMG_2963.jpg",
-      "posted": "2026-12-23"
+      "posted": "2026-12-23",
+      "words": [
+        {
+          "id": "for",
+          "here": "grateful for は、感謝の気持ちがそちらへ向いている for。"
+        }
+      ]
     },
     {
       "id": "arugamama",
@@ -874,9 +934,7 @@
       "meg": "私たちはいつも、自分の外に幸せのタネを探し続けてしまってます。\n\n灯台もと暗しという言葉の通り、自分の内側へ意識を向ければ向けるほど、そのタネは内側にあることに気づけます。\n\nそのタネを見つけるには、呼吸をゆっくりして、ゆったりした気分で内側の感覚に浸るだけ。\n\n[[本当にそれだけなんです。]]",
       "tip": [
         "what I was looking for＝私が探していたもの。",
-        "all along＝初めからずっと。",
-        "along のイメージは「細長いものに沿って、ずっと進んでいく」。道や川に沿って、1本の線がのびていく感じです。walk along the river（川に沿って歩く）、come along（そばについて一緒に来る）、get along（並んでうまくやっていく）。",
-        "all along は、その線が「時間」になったもの。最初から今まで、時間の線にずっと沿って、いつもそこにあった。だから「初めからずっと」になります。"
+        "all along＝初めからずっと。"
       ],
       "katamari": [
         {
@@ -903,7 +961,16 @@
       ],
       "talks": [],
       "src": "IMG_3433.jpg",
-      "posted": "2026-12-25"
+      "posted": "2026-12-25",
+      "words": [
+        {
+          "id": "along",
+          "here": "walk along the river（川に沿って歩く）、come along（そばについて一緒に来る）、get along（並んでうまくやっていく）。"
+        },
+        {
+          "id": "all-along"
+        }
+      ]
     }
   ]
 }

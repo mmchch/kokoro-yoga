@@ -57,6 +57,14 @@ html{scroll-padding-top:80px}
 .tip .tip-head{margin:0 0 6px;font-size:12px;letter-spacing:.15em;color:var(--accent);font-weight:700}
 .tip p{margin:0 0 4px} .tip p:last-child{margin:0}
 .tip .tip-sub{color:var(--sub)}
+/* 英単語のイメージ（English TIP の中の図解） */
+.iw{display:flex;gap:18px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px dashed #D9CDBE}
+.iw img{flex:none;width:150px;height:auto;background:#FFFDF8;border-radius:6px}
+.iw .iw-h{margin:0;font-size:12px;color:var(--accent)} .iw .iw-h b{font-size:18px}
+.iw .iw-core{font-weight:700;color:var(--ink)}
+.iw p{word-break:auto-phrase;text-wrap:pretty}
+.iw .iw-here{color:var(--sub)}
+@media (max-width:560px){.iw{flex-direction:column;align-items:flex-start;gap:8px}.iw img{width:180px}}
 
 /* 博物館：写真の中の丸 */
 .scene-photo{position:relative}

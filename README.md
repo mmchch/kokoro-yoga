@@ -19,3 +19,8 @@
 ## 公開（Cloudflare Workers）
 - ビルドコマンド：`npm run build`
 - デプロイコマンド：`npx wrangler deploy`（設定は `wrangler.jsonc`）
+
+## 英単語のイメージ（図解）
+- ことば：`src/data/words.json`、図：`public/images/words/<id>.svg`（200×130）
+- カードに出すとき：`cards.json`（出番待ちは `cards-queue.json`）のカードに `"words": [{ "id": "on", "here": "このカードの英文ではどうなるか" }]`
+- 博物館（kurashi-museum）では、English TIP の中に `<div class="iw">` で同じ図と文を書く
