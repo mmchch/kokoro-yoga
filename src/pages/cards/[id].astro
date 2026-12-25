@@ -5,6 +5,7 @@ import Crumbs from '../../components/Crumbs.astro';
 import QuoteCard from '../../components/QuoteCard.astro';
 import { dateLabel } from '../../lib';
 import data from '../../data/cards.json';
+import wordData from '../../data/words.json';
 // カード1枚のページ：カード → 日本語訳 → めぐみの一言 → English TIP → 補足 → つながりのあるお話
 export function getStaticPaths() {
   const list = data.cards;
@@ -16,6 +17,12 @@ const byId = new Map(talks.map((t) => [t.id, t]));
 const rel = (card.talks ?? []).map((id: string) => byId.get(id)).filter(Boolean);
 const by = card.kind === 'own' ? 'めぐみ' : (card.by || '作者不明');
 const ja = card.ja ?? '';
+// 英単語のイメージ（図解）。words.json にない id は、出さずにビルドを止める
+const words = (card.words ?? []).map((w: any) => {
+  const d = (wordData.words as any)[w.id];
+  if (!d) throw new Error(`words.json に「${w.id}」がありません（カード ${card.id}）`);
+  return { ...d, ...w };
+});
 const br = (s: string) => s.split('\n');
 ---
 <Base title={(card.en ?? card.text ?? '').split('\n')[0]} description={`${(ja || card.text || '').replace(/\n/g, '')}（${by}）`} image={card.image ?? card.bg?.photo}>
@@ -47,6 +54,17 @@ const br = (s: string) => s.split('\n');
       <div class="tip">
         <p class="tip-head">English TIP</p>
         {card.tip.map((t: string) => <p>{t}</p>)}
+        {words.map((w: any) => (
+          <div class="iw">
+            <img src={`/images/words/${w.id}.svg`} alt={w.alt} width="200" height="130" loading="lazy" />
+            <div>
+              <p class="iw-h"><b lang="en">{w.word}</b> のイメージ</p>
+              <p class="iw-core">{w.core}</p>
+              <p>{w.desc}</p>
+              {w.here && <p class="iw-here">{w.here}</p>}
+            </div>
+          </div>
+        ))}
         {(card.katamari ?? []).map((k: any) => (
           <div class="kt">
             <p class="kt-h">塊で覚えよう</p>

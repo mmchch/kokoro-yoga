@@ -114,7 +114,13 @@
         }
       ],
       "talks": [],
-      "src": "IMG_3299.JPG"
+      "src": "IMG_3299.JPG",
+      "words": [
+        {
+          "id": "let",
+          "here": "下の例文の Letting go は、にぎっていた手をひらいて、行かせてあげること。だから「手放す」になります。"
+        }
+      ]
     },
     {
       "id": "nekko",
@@ -151,7 +157,13 @@
         }
       ],
       "talks": [],
-      "src": "IMG_3495.JPG"
+      "src": "IMG_3495.JPG",
+      "words": [
+        {
+          "id": "on",
+          "here": "rely on は、相手にぴったり寄りかかって、頼る on。on and on は、離れずにずっと続いていく on。"
+        }
+      ]
     },
     {
       "id": "seigen",
@@ -225,7 +237,13 @@
         }
       ],
       "talks": [],
-      "src": "IMG_3531.jpg"
+      "src": "IMG_3531.jpg",
+      "words": [
+        {
+          "id": "up",
+          "here": "loosen up は、「すっかり」ゆるめる up。"
+        }
+      ]
     },
     {
       "id": "yobareteru",
@@ -338,7 +356,17 @@
         }
       ],
       "talks": [],
-      "src": "IMG_3517.jpg"
+      "src": "IMG_3517.jpg",
+      "words": [
+        {
+          "id": "through",
+          "here": "through imitation は、真似することを通って、その先へ行く through。"
+        },
+        {
+          "id": "get",
+          "here": "get better は、「より良い」というところにたどり着く get。"
+        }
+      ]
     },
     {
       "id": "yasashisa",
@@ -450,7 +478,13 @@
         }
       ],
       "talks": [],
-      "src": "IMG_3583.JPG"
+      "src": "IMG_3583.JPG",
+      "words": [
+        {
+          "id": "take",
+          "here": "how you take it は、起きたことをどう手に取るか。だから「どう受け取るか」になります。"
+        }
+      ]
     },
     {
       "id": "tada-zutto",
@@ -563,7 +597,13 @@
         }
       ],
       "talks": [],
-      "src": "IMG_3639.jpg"
+      "src": "IMG_3639.jpg",
+      "words": [
+        {
+          "id": "with",
+          "here": "with courage は、勇気がすぐそばに一緒にいる with。だから「勇気を持って」になります。"
+        }
+      ]
     },
     {
       "id": "saku",
@@ -639,7 +679,13 @@
         }
       ],
       "talks": [],
-      "src": "IMG_4429.jpg"
+      "src": "IMG_4429.jpg",
+      "words": [
+        {
+          "id": "take",
+          "here": "take a look は、「見ること」をひとつ、自分のところに取る take。take a break（休む）も同じです。"
+        }
+      ]
     },
     {
       "id": "ima-wo-mudani",
@@ -750,7 +796,13 @@
         }
       ],
       "talks": [],
-      "src": "msimg-1.001.jpeg"
+      "src": "msimg-1.001.jpeg",
+      "words": [
+        {
+          "id": "off",
+          "here": "put off は、今日の予定から離して（off）、先のほうに置く（put）こと。だから「先延ばしにする」になります。"
+        }
+      ]
     },
     {
       "id": "yakuwari",
@@ -788,7 +840,13 @@
         }
       ],
       "talks": [],
-      "src": "IMG_3593.jpg"
+      "src": "IMG_3593.jpg",
+      "words": [
+        {
+          "id": "for",
+          "here": "thank you for は、ありがとうの気持ちが、してくれたことへ向いている for。"
+        }
+      ]
     },
     {
       "id": "saigo-no-hikari",
