@@ -2,43 +2,6 @@
   "_memo": "出番待ちのカード（メグさんが確認ずみのものだけ入れる）。毎朝6時ごろ、quote と own を1枚ずつ cards.json に移して公開する。書き方は cards.json と同じ。own は image に /images/cards/〜.jpg、text に画像の中の言葉",
   "queue": [
     {
-      "id": "hajimekara",
-      "kind": "own",
-      "image": "/images/cards/hajimekara.jpg",
-      "text": "自分が\n求めるものは\n初めから\n自分の内に\nあったなんて",
-      "en": "What I was looking for\nwas inside me\nall along.",
-      "meg": "",
-      "tip": [
-        "what I was looking for＝私が探していたもの。",
-        "all along＝初めからずっと。"
-      ],
-      "katamari": [
-        {
-          "form": "＿＿ all along.",
-          "ex": [
-            [
-              "I knew it all along.",
-              "最初からわかってた。"
-            ],
-            [
-              "You had the answer all along.",
-              "答えはずっとあなたが持っていた。"
-            ],
-            [
-              "She was right all along.",
-              "彼女はずっと正しかった。"
-            ],
-            [
-              "It was here all along.",
-              "ずっとここにあった。"
-            ]
-          ]
-        }
-      ],
-      "talks": [],
-      "src": "IMG_3433.jpg"
-    },
-    {
       "id": "kurayami",
       "kind": "own",
       "image": "/images/cards/kurayami.jpg",
