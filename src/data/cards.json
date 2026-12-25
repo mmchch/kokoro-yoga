@@ -192,7 +192,8 @@
       "words": [
         {
           "id": "get",
-          "here": "下の例文の it gets easier は、「より簡単」というところにたどり着く get。"
+          "here": "上の例文の the easier it gets は、「もっと楽」というところにたどり着く get。",
+          "from": "ex"
         }
       ]
     },
@@ -559,7 +560,8 @@
       "words": [
         {
           "id": "through",
-          "here": "下の例文の The only way out is through. は「出口への道は、通り抜けることだけ」。よけて回らずに、まん中を通って行きます。"
+          "here": "上の例文の The only way out is through. は「出口への道は、通り抜けることだけ」。よけて回らずに、まん中を通って行きます。",
+          "from": "ex"
         }
       ]
     },
@@ -606,7 +608,8 @@
       "words": [
         {
           "id": "let",
-          "here": "下の例文の letting go は、にぎっていた手をひらいて、行かせてあげること。だから「手放す」になります。"
+          "here": "上の例文の letting go は、にぎっていた手をひらいて、行かせてあげること。だから「手放す」になります。",
+          "from": "ex"
         }
       ]
     },
