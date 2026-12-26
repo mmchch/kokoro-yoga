@@ -2,44 +2,6 @@
   "_memo": "出番待ちのカード（メグさんが確認ずみのものだけ入れる）。毎朝6時ごろ、quote と own を1枚ずつ cards.json に移して公開する。書き方は cards.json と同じ。own は image に /images/cards/〜.jpg、text に画像の中の言葉",
   "queue": [
     {
-      "id": "kurayami",
-      "kind": "own",
-      "image": "/images/cards/kurayami.jpg",
-      "text": "暗闇だから\nもっと見えるし、\nもっと聞こえる。",
-      "en": "Because it's dark,\nyou can see more\nand hear more.",
-      "meg": "",
-      "tip": [
-        "because〜＝〜だから。",
-        "more は動詞のあとに置くだけで「もっと〜する」。"
-      ],
-      "katamari": [
-        {
-          "form": "＿＿ more.",
-          "ex": [
-            [
-              "Laugh more.",
-              "もっと笑おう。"
-            ],
-            [
-              "Rest more, worry less.",
-              "もっと休んで、心配は少なく。"
-            ],
-            [
-              "Listen more than you talk.",
-              "話すより、もっと聴こう。"
-            ],
-            [
-              "The more you slow down, the more you notice.",
-              "ゆっくりになるほど、もっと気づく。"
-            ]
-          ],
-          "hint": "動詞のあとに more"
-        }
-      ],
-      "talks": [],
-      "src": "IMG_3434.jpg"
-    },
-    {
       "id": "ochireba",
       "kind": "own",
       "image": "/images/cards/ochireba.jpg",
