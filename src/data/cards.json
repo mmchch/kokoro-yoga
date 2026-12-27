@@ -1013,6 +1013,46 @@
       "talks": [],
       "src": "IMG_3434.jpg",
       "posted": "2026-12-26"
+    },
+    {
+      "id": "ochireba",
+      "kind": "own",
+      "image": "/images/cards/ochireba.jpg",
+      "text": "下へ\n落ちれば\n落ちるほど、\nさらに上へ\n上がれる。",
+      "en": "The lower you fall,\nthe higher you can rise.",
+      "meg": "",
+      "tip": [
+        "the 比較級〜, the 比較級…＝「〜すればするほど、…」（The quieter you become… のカードと同じ形）。",
+        "rise＝上がる、昇る（sunrise＝日の出）。"
+      ],
+      "katamari": [
+        {
+          "form": "The ＿＿er …, the ＿＿er ….",
+          "ex": [
+            [
+              "The deeper the roots, the stronger the tree.",
+              "根が深いほど、木は強い。"
+            ],
+            [
+              "The darker the night, the brighter the stars.",
+              "夜が暗いほど、星は明るい。"
+            ],
+            [
+              "The harder the fall, the higher the bounce.",
+              "強く落ちるほど、高く跳ね返る。"
+            ],
+            [
+              "The longer you wait, the harder it gets.",
+              "待てば待つほど、難しくなる。"
+            ]
+          ]
+        }
+      ],
+      "talks": [
+        "20201013-9"
+      ],
+      "src": "IMG_3435.jpg",
+      "posted": "2026-12-27"
     }
   ]
 }
