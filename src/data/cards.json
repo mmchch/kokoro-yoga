@@ -1053,6 +1053,52 @@
       ],
       "src": "IMG_3435.jpg",
       "posted": "2026-12-27"
+    },
+    {
+      "id": "jibun-rashiku",
+      "kind": "own",
+      "image": "/images/cards/jibun-rashiku.jpg",
+      "text": "自分らしくあること\nそれは自分を知ること\n\n大切なこと\nそれは自分を愛すること",
+      "en": "Being yourself\nmeans knowing yourself.\nWhat matters most\nis loving yourself.",
+      "meg": "",
+      "tip": [
+        "being 〜＝〜であること（動詞に ing で「〜すること」）。",
+        "what matters most＝いちばん大切なこと。"
+      ],
+      "katamari": [
+        {
+          "form": "＿＿ing means ＿＿ing.",
+          "ex": [
+            [
+              "Resting means caring for yourself.",
+              "休むことは、自分を大切にすること。"
+            ],
+            [
+              "Listening means slowing down.",
+              "聴くことは、ゆっくりになること。"
+            ],
+            [
+              "Letting go means making space.",
+              "手放すことは、スペースを作ること。"
+            ],
+            [
+              "Breathing deeply means coming back to now.",
+              "深く呼吸することは、今に戻ること。"
+            ]
+          ],
+          "hint": "「〜することは、〜すること」"
+        }
+      ],
+      "talks": [],
+      "src": "IMG_3299.JPG",
+      "words": [
+        {
+          "id": "let",
+          "here": "上の例文の Letting go は、にぎっていた手をひらいて、行かせてあげること。だから「手放す」になります。",
+          "from": "ex"
+        }
+      ],
+      "posted": "2026-12-28"
     }
   ]
 }
