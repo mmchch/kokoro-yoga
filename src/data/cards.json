@@ -1099,6 +1099,50 @@
         }
       ],
       "posted": "2026-12-28"
+    },
+    {
+      "id": "nekko",
+      "kind": "own",
+      "image": "/images/cards/nekko.jpg",
+      "text": "頼れる根っこを\nしっかりと、\nどこまでも。",
+      "en": "Roots you can rely on,\nfirm and strong,\nreaching on and on.",
+      "meg": "",
+      "tip": [
+        "rely on〜＝〜を頼る、頼りにする。",
+        "on and on＝どこまでも、ずっと。"
+      ],
+      "katamari": [
+        {
+          "form": "rely on ＿＿",
+          "ex": [
+            [
+              "You can rely on me.",
+              "私を頼っていいよ。"
+            ],
+            [
+              "Rely on your breath.",
+              "呼吸を頼りにして。"
+            ],
+            [
+              "Don't rely on luck.",
+              "運に頼らないで。"
+            ],
+            [
+              "I rely on my morning walk.",
+              "朝の散歩が私の支え。"
+            ]
+          ]
+        }
+      ],
+      "talks": [],
+      "src": "IMG_3495.JPG",
+      "words": [
+        {
+          "id": "on",
+          "here": "rely on は、相手にぴったり寄りかかって、頼る on。on and on は、離れずにずっと続いていく on。"
+        }
+      ],
+      "posted": "2026-12-29"
     }
   ]
 }
