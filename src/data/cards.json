@@ -1143,6 +1143,44 @@
         }
       ],
       "posted": "2026-12-29"
+    },
+    {
+      "id": "seigen",
+      "kind": "own",
+      "image": "/images/cards/seigen.jpg",
+      "text": "制限してるのは\n自分ってことを\n知っとこう",
+      "en": "Know that\nthe one limiting you\nis you.",
+      "meg": "",
+      "tip": [
+        "limit＝制限する（名詞も同じ形）。",
+        "the one 〜ing＝〜している人。"
+      ],
+      "katamari": [
+        {
+          "form": "Know that ＿＿.",
+          "ex": [
+            [
+              "Know that you are loved.",
+              "愛されていることを知っていてね。"
+            ],
+            [
+              "Know that it's okay to rest.",
+              "休んでいいって知っておいて。"
+            ],
+            [
+              "Know that you are not alone.",
+              "ひとりじゃないって知っていてね。"
+            ],
+            [
+              "Know that this too shall pass.",
+              "これもいつか過ぎていくと知っておこう。"
+            ]
+          ]
+        }
+      ],
+      "talks": [],
+      "src": "IMG_3530.jpg",
+      "posted": "2026-12-30"
     }
   ]
 }
