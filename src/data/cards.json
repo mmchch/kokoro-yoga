@@ -1181,6 +1181,50 @@
       "talks": [],
       "src": "IMG_3530.jpg",
       "posted": "2026-12-30"
+    },
+    {
+      "id": "kumori",
+      "kind": "own",
+      "image": "/images/cards/kumori.jpg",
+      "text": "くもりでも\nキレイを探して\n気をゆるめ",
+      "en": "Even on a cloudy day,\nlook for something beautiful\nand loosen up.",
+      "meg": "",
+      "tip": [
+        "even on〜＝〜の日でも。",
+        "loosen up＝ゆるめる、リラックスする（#loosenmindyoga の loosen）。"
+      ],
+      "katamari": [
+        {
+          "form": "Even on ＿＿, ＿＿.",
+          "ex": [
+            [
+              "Even on busy days, take a breath.",
+              "忙しい日でも、ひと呼吸。"
+            ],
+            [
+              "Even on rainy days, I walk.",
+              "雨の日でも、私は歩く。"
+            ],
+            [
+              "Even on bad days, something is good.",
+              "いやな日でも、何かいいことはある。"
+            ],
+            [
+              "Even on Mondays, smile.",
+              "月曜日でも、笑顔で。"
+            ]
+          ]
+        }
+      ],
+      "talks": [],
+      "src": "IMG_3531.jpg",
+      "words": [
+        {
+          "id": "up",
+          "here": "loosen up は、「すっかり」ゆるめる up。"
+        }
+      ],
+      "posted": "2026-12-31"
     }
   ]
 }
