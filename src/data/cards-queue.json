@@ -2,43 +2,6 @@
   "_memo": "出番待ちのカード（メグさんが確認ずみのものだけ入れる）。毎朝6時ごろ、quote と own を1枚ずつ cards.json に移して公開する。書き方は cards.json と同じ。own は image に /images/cards/〜.jpg、text に画像の中の言葉",
   "queue": [
     {
-      "id": "yobareteru",
-      "kind": "own",
-      "image": "/images/cards/yobareteru.jpg",
-      "text": "呼ばれてる感覚、\n気づいたら\n立ち止まって",
-      "en": "That feeling of being called—\nwhen you notice it,\nstop for a moment.",
-      "meg": "",
-      "tip": [
-        "being called＝呼ばれていること。",
-        "stop and 〜＝立ち止まって〜する。"
-      ],
-      "katamari": [
-        {
-          "form": "Stop and ＿＿.",
-          "ex": [
-            [
-              "Stop and breathe.",
-              "立ち止まって、呼吸して。"
-            ],
-            [
-              "Stop and smell the roses.",
-              "立ち止まって、バラの香りをかいで（人生をゆっくり味わって）。"
-            ],
-            [
-              "Stop and look around.",
-              "立ち止まって、まわりを見て。"
-            ],
-            [
-              "Stop and listen.",
-              "立ち止まって、耳をすませて。"
-            ]
-          ]
-        }
-      ],
-      "talks": [],
-      "src": "IMG_3515.jpg"
-    },
-    {
       "id": "hitotsu-ni",
       "kind": "own",
       "image": "/images/cards/hitotsu-ni.jpg",
