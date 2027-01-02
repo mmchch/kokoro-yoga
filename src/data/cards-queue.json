@@ -2,44 +2,6 @@
   "_memo": "出番待ちのカード（メグさんが確認ずみのものだけ入れる）。毎朝6時ごろ、quote と own を1枚ずつ cards.json に移して公開する。書き方は cards.json と同じ。own は image に /images/cards/〜.jpg、text に画像の中の言葉",
   "queue": [
     {
-      "id": "hitotsu-ni",
-      "kind": "own",
-      "image": "/images/cards/hitotsu-ni.jpg",
-      "text": "吸い込まれる、\n引っぱられる、\nつながって、\n一つになる瞬間。",
-      "en": "Drawn in,\npulled closer,\nconnected—\nthe moment we become one.",
-      "meg": "",
-      "tip": [
-        "be drawn in＝吸い込まれる、引き込まれる。",
-        "become one＝一つになる。"
-      ],
-      "katamari": [
-        {
-          "form": "the moment ＿＿",
-          "ex": [
-            [
-              "the moment I wake up",
-              "目が覚めた瞬間"
-            ],
-            [
-              "the moment you smile",
-              "あなたが笑った瞬間"
-            ],
-            [
-              "the moment the sun rises",
-              "日が昇る瞬間"
-            ],
-            [
-              "I knew it the moment I saw it.",
-              "見た瞬間にわかった。"
-            ]
-          ],
-          "hint": "「〜する瞬間」"
-        }
-      ],
-      "talks": [],
-      "src": "IMG_3516.jpg"
-    },
-    {
       "id": "mohou",
       "kind": "own",
       "image": "/images/cards/mohou.jpg",
